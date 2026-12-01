@@ -1,3 +1,4 @@
+
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Iterator
@@ -19,6 +20,21 @@ from aml_upgrade.parsers.aml_parser import parse_aml_file
 
 
 MISSING = object()
+
+REVIEW_CLASSIFICATIONS = {
+    "ambiguous_repeated_identity",
+    "ambiguous_structure_requires_review",
+    "presence_requires_review",
+    "identical_additions",
+    "add_add_conflict",
+    "delete_modify_conflict",
+    "modify_delete_conflict",
+    "deleted_by_both",
+    "customer_only_addition",
+    "vendor_only_addition",
+    "customer_deletion",
+    "vendor_deletion",
+}
 
 
 # ---------------------------------------------------------
@@ -104,12 +120,7 @@ def _canonicalize_field_collection(
     base_path: str,
     ambiguities: list[str],
 ) -> dict:
-    """
-    Normalize fields by field name instead of list position.
-
-    Repeated field names are flagged because automatically
-    distinguishing them could produce an unsafe comparison.
-    """
+    """Normalize fields by field name instead of list position."""
 
     result = {}
 
@@ -136,13 +147,7 @@ def _canonicalize_item_collection(
     base_path: str,
     ambiguities: list[str],
 ) -> dict:
-    """
-    Normalize nested AML items by stable identity.
-
-    Query operations with action='get' are excluded.
-    Items without a stable identity and repeated identities
-    are flagged for manual review.
-    """
+    """Normalize nested AML items by stable identity."""
 
     result = {}
 
@@ -179,12 +184,7 @@ def canonicalize_field(
     ambiguities: list[str] | None = None,
     path: str = "$",
 ) -> dict:
-    """
-    Convert an AML field into a structure-aware representation.
-
-    Missing/empty structural values are omitted. Explicit empty
-    strings are retained because they may be meaningful AML values.
-    """
+    """Convert an AML field into a structure-aware representation."""
 
     if ambiguities is None:
         ambiguities = []
@@ -200,6 +200,7 @@ def canonicalize_field(
         )
 
     reference = canonicalize_reference(field.reference)
+
     if reference is not None:
         result["reference"] = reference
 
@@ -208,6 +209,7 @@ def canonicalize_field(
         f"{path}.children",
         ambiguities,
     )
+
     if children:
         result["children"] = children
 
@@ -216,6 +218,7 @@ def canonicalize_field(
         f"{path}.items",
         ambiguities,
     )
+
     if items:
         result["items"] = items
 
@@ -231,14 +234,7 @@ def canonicalize_item(
     ambiguities: list[str] | None = None,
     path: str = "$",
 ) -> dict:
-    """
-    Convert an AML item into a deterministic representation.
-
-    Fields are keyed by field name.
-    Relationships are keyed by item type and item ID.
-    The action attribute is excluded because it describes
-    an AML operation rather than the item's business content.
-    """
+    """Convert an AML item into a deterministic representation."""
 
     if ambiguities is None:
         ambiguities = []
@@ -262,6 +258,7 @@ def canonicalize_item(
         f"{path}.fields",
         ambiguities,
     )
+
     if fields:
         result["fields"] = fields
 
@@ -270,6 +267,7 @@ def canonicalize_item(
         f"{path}.relationships",
         ambiguities,
     )
+
     if relationships:
         result["relationships"] = relationships
 
@@ -285,13 +283,7 @@ def flatten_payload(
     path: str = "",
     result: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """
-    Flatten dictionaries into stable semantic paths.
-
-    Empty dictionaries are ignored because they do not represent
-    meaningful AML content. Lists remain atomic values and are
-    never compared using numeric indexes.
-    """
+    """Flatten dictionaries into stable semantic paths."""
 
     if result is None:
         result = {}
@@ -304,6 +296,7 @@ def flatten_payload(
             child_path = (
                 f"{path}.{key}" if path else str(key)
             )
+
             flatten_payload(
                 child,
                 child_path,
@@ -324,12 +317,7 @@ def flatten_payload(
 # ---------------------------------------------------------
 
 def _nested_item_roots(path: str) -> list[str]:
-    """Return nested AML item identity roots found in a semantic path.
-
-    Handles both root-level paths such as
-    ``relationships.Type:id.fields.name.value`` and deeper paths such as
-    ``relationships.Parent:id.relationships.Child:id.fields.name.value``.
-    """
+    """Return nested AML item identity roots in a semantic path."""
 
     segments = path.split(".")
     roots = []
@@ -337,8 +325,11 @@ def _nested_item_roots(path: str) -> list[str]:
     for index in range(len(segments) - 1):
         if segments[index] in {"relationships", "items"}:
             identity = segments[index + 1]
+
             if identity:
-                roots.append(".".join(segments[: index + 2]))
+                roots.append(
+                    ".".join(segments[: index + 2])
+                )
 
     return roots
 
@@ -347,19 +338,15 @@ def changed_paths(
     baseline: dict[str, Any],
     updated: dict[str, Any],
 ) -> list[str]:
-    """Return semantic paths whose values differ.
-
-    If an entire nested AML item is added or removed, report its identity
-    path once instead of reporting every property. Changes inside an
-    existing nested item remain field-level.
-    """
+    """Return semantic paths whose values differ."""
 
     paths = set(baseline) | set(updated)
 
     changed = {
         path
         for path in paths
-        if baseline.get(path, MISSING) != updated.get(path, MISSING)
+        if baseline.get(path, MISSING)
+        != updated.get(path, MISSING)
     }
 
     collapsed_roots = set()
@@ -367,11 +354,14 @@ def changed_paths(
     for path in changed:
         for item_root in _nested_item_roots(path):
             baseline_has_item = any(
-                key == item_root or key.startswith(item_root + ".")
+                key == item_root
+                or key.startswith(item_root + ".")
                 for key in baseline
             )
+
             updated_has_item = any(
-                key == item_root or key.startswith(item_root + ".")
+                key == item_root
+                or key.startswith(item_root + ".")
                 for key in updated
             )
 
@@ -382,7 +372,6 @@ def changed_paths(
             ):
                 collapsed_roots.add(item_root)
 
-    # A wholly added/removed parent item subsumes its nested items.
     minimal_roots = {
         root
         for root in collapsed_roots
@@ -403,6 +392,7 @@ def changed_paths(
         }
 
     changed.update(minimal_roots)
+
     return sorted(changed)
 
 
@@ -415,12 +405,7 @@ def compare_payloads(
     customer_source: dict,
     standard_target: dict,
 ) -> tuple[str, list[str], list[str], list[str], list[str]]:
-    """
-    Compare customer and vendor changes against Standard Source.
-
-    A conflict occurs when both sides change the same semantic
-    path to different values.
-    """
+    """Compare customer and vendor changes against Standard Source."""
 
     ss = flatten_payload(standard_source)
     cs = flatten_payload(customer_source)
@@ -478,14 +463,7 @@ def compare_payloads(
 def collect_snapshot_items(
     input_root: str | Path,
 ) -> dict:
-    """
-    Parse all snapshots and collect AML item occurrences.
-
-    Grouping key:
-        customer_id + identity_key + snapshot_name
-
-    All occurrences are preserved.
-    """
+    """Parse snapshots and collect AML item occurrences."""
 
     root = Path(input_root).expanduser().resolve()
 
@@ -571,18 +549,118 @@ def collect_snapshot_items(
 
 
 # ---------------------------------------------------------
-# 9. Run semantic comparison for all customers
+# 9. Canonicalize available presence payloads
+# ---------------------------------------------------------
+
+def _canonicalize_presence_payloads(
+    ss_records: list[dict],
+    cs_records: list[dict],
+    st_records: list[dict],
+) -> tuple[dict | None, dict | None, dict | None, list[str]]:
+    """
+    Canonicalize whichever snapshots contain the identity.
+
+    This allows safe content comparison for additions and deletions
+    without pretending a missing snapshot contains an item.
+    """
+
+    payloads = {}
+    ambiguities = []
+
+    snapshot_records = {
+        "StandardSource": ss_records,
+        "CustomerSource": cs_records,
+        "StandardTarget": st_records,
+    }
+
+    for snapshot_name, records in snapshot_records.items():
+        if not records:
+            payloads[snapshot_name] = None
+            continue
+
+        snapshot_ambiguities = []
+
+        payload = canonicalize_item(
+            records[0]["item"],
+            ambiguities=snapshot_ambiguities,
+        )
+
+        payloads[snapshot_name] = payload
+
+        ambiguities.extend(
+            f"{snapshot_name}: {path}"
+            for path in snapshot_ambiguities
+        )
+
+    return (
+        payloads["StandardSource"],
+        payloads["CustomerSource"],
+        payloads["StandardTarget"],
+        sorted(set(ambiguities)),
+    )
+
+
+# ---------------------------------------------------------
+# 10. Classify presence and content changes
+# ---------------------------------------------------------
+
+def classify_presence_changes(
+    ss_payload: dict | None,
+    cs_payload: dict | None,
+    st_payload: dict | None,
+    ss_count: int,
+    cs_count: int,
+    st_count: int,
+) -> str:
+    """
+    Classify non-common identities using available canonical payloads.
+
+    These classifications are descriptive and remain review-only.
+    """
+
+    if ss_count == 0 and cs_count == 1 and st_count == 1:
+        if cs_payload == st_payload:
+            return "identical_additions"
+
+        return "add_add_conflict"
+
+    if ss_count == 1 and cs_count == 0 and st_count == 0:
+        return "deleted_by_both"
+
+    if ss_count == 1 and cs_count == 0 and st_count == 1:
+        if ss_payload == st_payload:
+            return "customer_deletion"
+
+        return "delete_modify_conflict"
+
+    if ss_count == 1 and cs_count == 1 and st_count == 0:
+        if ss_payload == cs_payload:
+            return "vendor_deletion"
+
+        return "modify_delete_conflict"
+
+    if ss_count == 0 and cs_count == 1 and st_count == 0:
+        return "customer_only_addition"
+
+    if ss_count == 0 and cs_count == 0 and st_count == 1:
+        return "vendor_only_addition"
+
+    return "presence_requires_review"
+
+
+# ---------------------------------------------------------
+# 11. Run semantic comparison for all customers
 # ---------------------------------------------------------
 
 def analyze_semantic_changes(
     input_root: str | Path,
 ) -> SemanticComparisonReport:
     """
-    Compare uniquely occurring identities across SS, CS and ST.
+    Compare identities across Standard Source, Customer Source,
+    and Standard Target.
 
-    Repeated identities, non-common identities, and ambiguous
-    structures are retained for review rather than automatically
-    compared.
+    Repeated identities and ambiguous structures require review.
+    Non-common identities receive content-aware presence classifications.
     """
 
     inventory = build_identity_inventory(input_root)
@@ -606,20 +684,20 @@ def analyze_semantic_changes(
         cs_count = len(cs_records)
         st_count = len(st_records)
 
-        # Multiple occurrences make automatic comparison unsafe.
-        if max(ss_count, cs_count, st_count) > 1:
-            first = (
-                ss_records
-                or cs_records
-                or st_records
-            )[0]["item"]
+        all_records = (
+            ss_records or cs_records or st_records
+        )
 
+        first_item = all_records[0]["item"]
+
+        # Repeated identities cannot be compared safely.
+        if max(ss_count, cs_count, st_count) > 1:
             report.records.append(
                 SemanticChangeRecord(
                     customer_id=customer_id,
                     identity_key=identity_key,
-                    item_type=first.item_type,
-                    item_id=first.item_id,
+                    item_type=first_item.item_type,
+                    item_id=first_item.item_id,
                     classification="ambiguous_repeated_identity",
                     standard_source_occurrences=ss_count,
                     customer_source_occurrences=cs_count,
@@ -630,8 +708,7 @@ def analyze_semantic_changes(
             report.skipped_repeated_identities += 1
             continue
 
-        # Compare content only when the identity exists exactly
-        # once in all three snapshots.
+        # Handle identities that are not present in all snapshots.
         if not (
             ss_count == 1
             and cs_count == 1
@@ -647,20 +724,45 @@ def analyze_semantic_changes(
                 in_st=st_count == 1,
             )
 
-            first = (
-                ss_records
-                or cs_records
-                or st_records
-            )[0]["item"]
+            (
+                ss_payload,
+                cs_payload,
+                st_payload,
+                ambiguities,
+            ) = _canonicalize_presence_payloads(
+                ss_records,
+                cs_records,
+                st_records,
+            )
+
+            if ambiguities:
+                classification = (
+                    "ambiguous_structure_requires_review"
+                )
+                report.skipped_ambiguous_structures += 1
+
+            else:
+                classification = classify_presence_changes(
+                    ss_payload,
+                    cs_payload,
+                    st_payload,
+                    ss_count,
+                    cs_count,
+                    st_count,
+                )
 
             report.records.append(
                 SemanticChangeRecord(
                     customer_id=customer_id,
                     identity_key=identity_key,
-                    item_type=first.item_type,
-                    item_id=first.item_id,
-                    classification="presence_requires_review",
+                    item_type=first_item.item_type,
+                    item_id=first_item.item_id,
+                    classification=classification,
                     presence_classification=presence,
+                    ambiguous_structure_paths=ambiguities,
+                    standard_source_payload=ss_payload,
+                    customer_source_payload=cs_payload,
+                    standard_target_payload=st_payload,
                     standard_source_occurrences=ss_count,
                     customer_source_occurrences=cs_count,
                     standard_target_occurrences=st_count,
@@ -674,8 +776,7 @@ def analyze_semantic_changes(
         cs_item = cs_records[0]["item"]
         st_item = st_records[0]["item"]
 
-        # Normalize each snapshot independently so ambiguity in
-        # any one snapshot prevents an unsafe automatic comparison.
+        # Normalize each snapshot independently.
         ss_ambiguities: list[str] = []
         cs_ambiguities: list[str] = []
         st_ambiguities: list[str] = []
@@ -684,10 +785,12 @@ def analyze_semantic_changes(
             ss_item,
             ambiguities=ss_ambiguities,
         )
+
         cs_payload = canonicalize_item(
             cs_item,
             ambiguities=cs_ambiguities,
         )
+
         st_payload = canonicalize_item(
             st_item,
             ambiguities=st_ambiguities,
@@ -695,9 +798,18 @@ def analyze_semantic_changes(
 
         all_ambiguities = sorted(
             set(
-                [f"StandardSource: {path}" for path in ss_ambiguities]
-                + [f"CustomerSource: {path}" for path in cs_ambiguities]
-                + [f"StandardTarget: {path}" for path in st_ambiguities]
+                [
+                    f"StandardSource: {path}"
+                    for path in ss_ambiguities
+                ]
+                + [
+                    f"CustomerSource: {path}"
+                    for path in cs_ambiguities
+                ]
+                + [
+                    f"StandardTarget: {path}"
+                    for path in st_ambiguities
+                ]
             )
         )
 
@@ -708,7 +820,9 @@ def analyze_semantic_changes(
                     identity_key=identity_key,
                     item_type=ss_item.item_type,
                     item_id=ss_item.item_id,
-                    classification="ambiguous_structure_requires_review",
+                    classification=(
+                        "ambiguous_structure_requires_review"
+                    ),
                     ambiguous_structure_paths=all_ambiguities,
                     standard_source_payload=ss_payload,
                     customer_source_payload=cs_payload,
@@ -763,11 +877,7 @@ def analyze_semantic_changes(
     report.total_identities = len(report.records)
 
     report.compared_identities = sum(
-        record.classification not in {
-            "ambiguous_repeated_identity",
-            "presence_requires_review",
-            "ambiguous_structure_requires_review",
-        }
+        record.classification not in REVIEW_CLASSIFICATIONS
         for record in report.records
     )
 
