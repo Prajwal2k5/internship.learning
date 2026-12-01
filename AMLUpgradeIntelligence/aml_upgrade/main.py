@@ -1,80 +1,256 @@
-
-import argparse
+﻿import argparse
+import json
+import os
+import tempfile
 from pathlib import Path
 
 from aml_upgrade.scanner.snapshot_scanner import (
     scan_snapshots,
     write_manifest,
 )
+from aml_upgrade.identity.report_runner import run_semantic_analysis
+from aml_upgrade.comparison.file_comparator import (
+    generate_file_comparison_report,
+    write_json_report,
+)
+from aml_upgrade.dependencies.dependency_analyzer import (
+    analyze_dependencies,
+)
+from aml_upgrade.risk.risk_scorer import generate_risk_report
+from aml_upgrade.validation.aml_validator import (
+    generate_validation_report,
+)
+from aml_upgrade.merge.merge_runner import run_merge
 
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Scan AML customer snapshots and generate a manifest."
-    )
-
-    parser.add_argument(
-        "--input-root",
-        required=True,
-        help="Path containing Customer_1, Customer_2, etc.",
-    )
-
-    parser.add_argument(
-        "--output",
-        default="reports/input_manifest.json",
-        help="Output JSON manifest path.",
-    )
-
-    args = parser.parse_args()
-
-    input_root = Path(args.input_root).expanduser().resolve()
-    output_path = Path(args.output).expanduser().resolve()
-
-    # Prevent writing generated files into the original AML input directory.
-    if output_path == input_root or input_root in output_path.parents:
-        parser.exit(
-            1,
-            "Scan failed: Output manifest must be outside the input directory.\n",
-        )
+def save_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = None
 
     try:
-        manifest = scan_snapshots(input_root)
-        output_path = write_manifest(manifest, output_path)
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            suffix=".tmp",
+            delete=False,
+        ) as file:
+            temporary_path = Path(file.name)
+            json.dump(data, file, indent=2, ensure_ascii=False)
 
-    except (ValueError, OSError) as exc:
-        parser.exit(1, f"Scan failed: {exc}\n")
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path and temporary_path.exists():
+            temporary_path.unlink()
+
+
+def run_pipeline(input_root, report_dir, merge_dir):
+    input_root = input_root.resolve()
+    report_dir = report_dir.resolve()
+    merge_dir = merge_dir.resolve()
+
+    if not input_root.is_dir():
+        raise FileNotFoundError(
+            f"AML input directory not found: {input_root}"
+        )
+
+    for destination in (report_dir, merge_dir):
+        if destination == input_root or input_root in destination.parents:
+            raise ValueError(
+                "Report and merge outputs must remain outside input_data."
+            )
+
+    report_dir.mkdir(parents=True, exist_ok=True)
+
+    summary = {
+        "pipeline": "Enterprise AML Upgrade Intelligence",
+        "input_directory": str(input_root),
+        "stages": {},
+        "warnings": [],
+    }
+
+    print("\n========== AML UPGRADE PIPELINE ==========\n")
+
+    # 1. Scan snapshots
+    print("[1/7] Scanning AML snapshots...")
+    manifest = scan_snapshots(input_root)
+    manifest_path = write_manifest(
+        manifest,
+        report_dir / "input_manifest.json",
+    )
 
     total_files = 0
-    valid_files = 0
     invalid_files = 0
 
     for customer in manifest.customers:
         for snapshot in customer.snapshots:
             total_files += len(snapshot.files)
-            valid_files += sum(file.xml_valid for file in snapshot.files)
-            invalid_files += sum(not file.xml_valid for file in snapshot.files)
+            invalid_files += sum(
+                not file.xml_valid for file in snapshot.files
+            )
 
-    print("\nAML Snapshot Scan Completed")
-    print("---------------------------")
-    print(f"Run ID               : {manifest.run_id}")
-    print(f"Customers discovered : {len(manifest.customers)}")
-    print(f"XML files discovered : {total_files}")
-    print(f"Valid XML files      : {valid_files}")
-    print(f"Invalid XML files    : {invalid_files}")
-    print(f"Manifest saved to    : {output_path}")
+    summary["stages"]["scan"] = {
+        "status": "completed",
+        "run_id": manifest.run_id,
+        "customers": len(manifest.customers),
+        "xml_files": total_files,
+        "invalid_xml_files": invalid_files,
+        "report": str(manifest_path),
+    }
 
-    if manifest.errors:
-        print("\nScan warnings:")
-        for error in manifest.errors:
-            print(f"- {error}")
+    print(f"    Customers: {len(manifest.customers)}")
+    print(f"    XML files: {total_files}")
+    print(f"    Invalid XML files: {invalid_files}")
 
-    for customer in manifest.customers:
-        for error in customer.errors:
-            print(f"- {customer.customer_id}: {error}")
+    if invalid_files:
+        raise RuntimeError(
+            "Pipeline stopped: invalid XML files were found during scanning."
+        )
 
-        for snapshot in customer.snapshots:
-            for error in snapshot.errors:
-                print(f"- {customer.customer_id}/{snapshot.snapshot_name}: {error}")
+    # 2. File-level comparison
+    print("\n[2/7] Comparing snapshot files...")
+    file_report = generate_file_comparison_report(input_root)
+    file_path = report_dir / "file_comparison_report.json"
+    write_json_report(file_report, file_path)
+
+    summary["stages"]["file_comparison"] = {
+        "status": "completed",
+        "customers": file_report["customers_processed"],
+        "report": str(file_path),
+    }
+
+    # 3. Semantic comparison
+    print("\n[3/7] Running semantic comparison...")
+    semantic_path = report_dir / "semantic_comparison_report.json"
+    semantic_report = run_semantic_analysis(input_root, semantic_path)
+
+    summary["stages"]["semantic_comparison"] = {
+        "status": "completed",
+        "total_identities": semantic_report.total_identities,
+        "compared_identities": semantic_report.compared_identities,
+        "report": str(semantic_path),
+    }
+
+    # 4. Dependency and impact analysis
+    print("\n[4/7] Analyzing dependencies and impact...")
+    dependency_report = analyze_dependencies(input_root)
+    dependency_path = report_dir / "dependency_impact_report.json"
+    save_json(dependency_path, dependency_report)
+
+    summary["stages"]["dependency_analysis"] = {
+        "status": "completed",
+        "customers": dependency_report["customers_processed"],
+        "report": str(dependency_path),
+    }
+
+    # 5. Risk assessment
+    print("\n[5/7] Calculating upgrade risks...")
+    risk_report = generate_risk_report(dependency_report)
+    risk_path = report_dir / "risk_assessment_report.json"
+    save_json(risk_path, risk_report)
+
+    summary["stages"]["risk_assessment"] = {
+        "status": "completed",
+        "customers": risk_report["customers_processed"],
+        "report": str(risk_path),
+    }
+
+    # 6. Structural validation
+    print("\n[6/7] Validating AML snapshots...")
+    validation_report = generate_validation_report(input_root)
+    validation_path = report_dir / "validation_report.json"
+    save_json(validation_path, validation_report)
+
+    validation_failures = []
+    validation_warnings = []
+
+    for customer in validation_report["customers"]:
+        for snapshot_name, result in customer["snapshots"].items():
+            status = result.get("validation_status")
+
+            if status in ("FAIL", "MISSING_SNAPSHOT"):
+                validation_failures.append(
+                    f"{customer['customer_id']}/{snapshot_name}: {status}"
+                )
+            elif status == "PASS_WITH_WARNINGS":
+                validation_warnings.append(
+                    f"{customer['customer_id']}/{snapshot_name}: "
+                    "reference warnings require review"
+                )
+
+    summary["stages"]["validation"] = {
+        "status": "completed",
+        "failures": validation_failures,
+        "warnings": validation_warnings,
+        "report": str(validation_path),
+    }
+
+    summary["warnings"].extend(validation_failures)
+    summary["warnings"].extend(validation_warnings)
+
+    # 7. Conservative merge
+    print("\n[7/7] Generating merge candidates and audit artifacts...")
+    merge_result = run_merge(semantic_path, merge_dir)
+
+    summary["stages"]["merge"] = {
+        "status": "completed",
+        "output_directory": merge_result["output_dir"],
+        "files_written": merge_result["files_written"],
+        "summary": merge_result["summary"],
+        "review_items": merge_result["review_items"],
+        "conflicts": merge_result["conflicts"],
+        "source_xml_modified": False,
+        "aml_xml_generated": False,
+    }
+
+    summary_path = report_dir / "pipeline_summary.json"
+    save_json(summary_path, summary)
+
+    print("\n========== PIPELINE COMPLETED ==========")
+    print(f"Customers processed: {len(manifest.customers)}")
+    print(f"XML files scanned: {total_files}")
+    print(f"Merge review items: {merge_result['review_items']}")
+    print(f"Merge conflicts: {merge_result['conflicts']}")
+    print(f"Validation findings: {len(summary['warnings'])}")
+    print(f"\nSummary: {summary_path}")
+    print(f"Merge artifacts: {merge_dir}")
+
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Run the complete AML upgrade intelligence pipeline."
+    )
+    parser.add_argument(
+        "--input-root",
+        default="input_data",
+        help="Directory containing customer AML snapshots.",
+    )
+    parser.add_argument(
+        "--reports",
+        default="reports",
+        help="Directory for generated JSON reports.",
+    )
+    parser.add_argument(
+        "--merge-output",
+        default="outputs/merge_run",
+        help="Directory for merge candidates and audit artifacts.",
+    )
+
+    args = parser.parse_args()
+
+    try:
+        run_pipeline(
+            Path(args.input_root).expanduser(),
+            Path(args.reports).expanduser(),
+            Path(args.merge_output).expanduser(),
+        )
+    except Exception as exc:
+        parser.exit(
+            1,
+            f"\nAML pipeline failed: {type(exc).__name__}: {exc}\n",
+        )
 
 
 if __name__ == "__main__":
