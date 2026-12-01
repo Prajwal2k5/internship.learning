@@ -1,4 +1,5 @@
-﻿import argparse
+﻿
+import argparse
 import json
 import os
 import tempfile
@@ -9,6 +10,7 @@ from aml_upgrade.scanner.snapshot_scanner import (
     write_manifest,
 )
 from aml_upgrade.identity.report_runner import run_semantic_analysis
+from aml_upgrade.identity.week2_reports import generate_week2_deliverables
 from aml_upgrade.comparison.file_comparator import (
     generate_file_comparison_report,
     write_json_report,
@@ -72,7 +74,7 @@ def run_pipeline(input_root, report_dir, merge_dir):
     print("\n========== AML UPGRADE PIPELINE ==========\n")
 
     # 1. Scan snapshots
-    print("[1/7] Scanning AML snapshots...")
+    print("[1/8] Scanning AML snapshots...")
     manifest = scan_snapshots(input_root)
     manifest_path = write_manifest(
         manifest,
@@ -108,7 +110,7 @@ def run_pipeline(input_root, report_dir, merge_dir):
         )
 
     # 2. File-level comparison
-    print("\n[2/7] Comparing snapshot files...")
+    print("\n[2/8] Comparing snapshot files...")
     file_report = generate_file_comparison_report(input_root)
     file_path = report_dir / "file_comparison_report.json"
     write_json_report(file_report, file_path)
@@ -120,7 +122,7 @@ def run_pipeline(input_root, report_dir, merge_dir):
     }
 
     # 3. Semantic comparison
-    print("\n[3/7] Running semantic comparison...")
+    print("\n[3/8] Running semantic comparison...")
     semantic_path = report_dir / "semantic_comparison_report.json"
     semantic_report = run_semantic_analysis(input_root, semantic_path)
 
@@ -132,7 +134,7 @@ def run_pipeline(input_root, report_dir, merge_dir):
     }
 
     # 4. Dependency and impact analysis
-    print("\n[4/7] Analyzing dependencies and impact...")
+    print("\n[4/8] Analyzing dependencies and impact...")
     dependency_report = analyze_dependencies(input_root)
     dependency_path = report_dir / "dependency_impact_report.json"
     save_json(dependency_path, dependency_report)
@@ -144,7 +146,7 @@ def run_pipeline(input_root, report_dir, merge_dir):
     }
 
     # 5. Risk assessment
-    print("\n[5/7] Calculating upgrade risks...")
+    print("\n[5/8] Calculating upgrade risks...")
     risk_report = generate_risk_report(dependency_report)
     risk_path = report_dir / "risk_assessment_report.json"
     save_json(risk_path, risk_report)
@@ -156,7 +158,7 @@ def run_pipeline(input_root, report_dir, merge_dir):
     }
 
     # 6. Structural validation
-    print("\n[6/7] Validating AML snapshots...")
+    print("\n[6/8] Validating AML snapshots...")
     validation_report = generate_validation_report(input_root)
     validation_path = report_dir / "validation_report.json"
     save_json(validation_path, validation_report)
@@ -189,7 +191,7 @@ def run_pipeline(input_root, report_dir, merge_dir):
     summary["warnings"].extend(validation_warnings)
 
     # 7. Conservative merge
-    print("\n[7/7] Generating merge candidates and audit artifacts...")
+    print("\n[7/8] Generating merge candidates and audit artifacts...")
     merge_result = run_merge(semantic_path, merge_dir)
 
     summary["stages"]["merge"] = {
@@ -203,6 +205,19 @@ def run_pipeline(input_root, report_dir, merge_dir):
         "aml_xml_generated": False,
     }
 
+    # 8. Identity, rename/move and readable reports
+    print("\n[8/8] Generating Week 2 reports...")
+    week2_result = generate_week2_deliverables(
+        input_root,
+        report_dir,
+    )
+
+    summary["stages"]["week2_reports"] = {
+        "status": "completed",
+        **week2_result,
+    }
+
+    # Save final pipeline summary
     summary_path = report_dir / "pipeline_summary.json"
     save_json(summary_path, summary)
 
@@ -212,8 +227,17 @@ def run_pipeline(input_root, report_dir, merge_dir):
     print(f"Merge review items: {merge_result['review_items']}")
     print(f"Merge conflicts: {merge_result['conflicts']}")
     print(f"Validation findings: {len(summary['warnings'])}")
+    print(
+        "Identity records: "
+        f"{week2_result['identity_records']}"
+    )
+    print(
+        "Duplicate identity groups: "
+        f"{week2_result['duplicate_groups']}"
+    )
     print(f"\nSummary: {summary_path}")
     print(f"Merge artifacts: {merge_dir}")
+    print(f"Week 2 reports: {report_dir}")
 
     return summary
 
