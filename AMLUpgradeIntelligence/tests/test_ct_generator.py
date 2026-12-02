@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import json
 from pathlib import Path
 
@@ -317,3 +317,126 @@ def test_ct_generation_rejects_source_hash_mismatch(tmp_path):
     assert not (
         tmp_path / "customer_target"
     ).exists()
+def test_ct_dry_run_previews_changes_without_publishing_output(tmp_path):
+    from aml_upgrade.merge.ct_safety import run_ct_dry_run
+
+    (
+        input_root,
+        manifest,
+        journal,
+        review,
+        _,
+    ) = _create_fixture(tmp_path)
+
+    original_hashes = {
+        path.relative_to(input_root): _sha256(path)
+        for path in input_root.rglob("*.xml")
+    }
+
+    result = run_ct_dry_run(manifest, journal, review)
+
+    assert result["status"] == "DRY_RUN_COMPLETED"
+    assert result["dry_run"] is True
+    assert result["output_published"] is False
+    assert result["temporary_output_deleted"] is True
+    assert result["xml_files_previewed"] == 2
+    assert result["xml_files_validated"] == 2
+    assert result["show_help_updates_previewed"] == 1
+    assert result["permission_updates_previewed"] == 1
+    assert result["review_queue_items"] == 1
+    assert result["deployment_ready"] is False
+
+    for relative_path, expected_hash in original_hashes.items():
+        assert _sha256(input_root / relative_path) == expected_hash
+
+    assert not (tmp_path / "customer_target").exists()
+
+
+def test_ct_backup_and_rollback_restore_original_files(tmp_path):
+    from aml_upgrade.merge.ct_safety import (
+        create_ct_backup,
+        restore_ct_backup,
+    )
+
+    ct_dir = tmp_path / "customer_target"
+    ct_dir.mkdir()
+    xml_file = ct_dir / "Customer_1" / "CustomerTarget" / "Action.xml"
+    xml_file.parent.mkdir(parents=True)
+    xml_file.write_text("<AML><Item id='original'/></AML>", encoding="utf-8")
+    report_file = ct_dir / "ct_generation_report.json"
+    report_file.write_text('{"status":"GENERATED_NOT_APPROVED"}', encoding="utf-8")
+
+    original_xml = xml_file.read_bytes()
+    original_report = report_file.read_bytes()
+
+    backup_dir = tmp_path / "ct_backup"
+    backup_result = create_ct_backup(ct_dir, backup_dir)
+
+    assert backup_result["status"] == "BACKUP_CREATED"
+    assert backup_result["files_backed_up"] == 2
+
+    # Simulate a later CT modification.
+    xml_file.write_text("<AML><Item id='modified'/></AML>", encoding="utf-8")
+    (ct_dir / "extra.txt").write_text("unexpected", encoding="utf-8")
+
+    recovery_dir = tmp_path / "recovery_backup"
+    result = restore_ct_backup(backup_dir, recovery_dir)
+
+    assert result["status"] == "ROLLBACK_COMPLETED"
+    assert result["files_restored"] == 2
+    assert xml_file.read_bytes() == original_xml
+    assert report_file.read_bytes() == original_report
+    assert not (ct_dir / "extra.txt").exists()
+
+    # The pre-rollback CT must remain available in the recovery backup.
+    recovery_payload = recovery_dir / "payload"
+    recovered_xml = (
+        recovery_payload
+        / "Customer_1"
+        / "CustomerTarget"
+        / "Action.xml"
+    )
+    assert b"modified" in recovered_xml.read_bytes()
+    assert (recovery_payload / "extra.txt").read_text(encoding="utf-8") == "unexpected"
+
+
+def test_ct_rollback_rejects_tampered_backup_without_changing_ct(tmp_path):
+    from aml_upgrade.merge.ct_safety import (
+        create_ct_backup,
+        restore_ct_backup,
+    )
+
+    ct_dir = tmp_path / "customer_target"
+    ct_dir.mkdir()
+    xml_file = ct_dir / "Action.xml"
+    xml_file.write_text("<AML><Item id='current'/></AML>", encoding="utf-8")
+    original_current = xml_file.read_bytes()
+
+    backup_dir = tmp_path / "ct_backup"
+    create_ct_backup(ct_dir, backup_dir)
+
+    backup_xml = backup_dir / "payload" / "Action.xml"
+    backup_xml.write_text("<AML><Item id='changed'/></AML>", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="hash mismatch"):
+        restore_ct_backup(
+            backup_dir,
+            tmp_path / "recovery_backup",
+        )
+
+    assert xml_file.read_bytes() == original_current
+    assert not (tmp_path / "recovery_backup").exists()
+
+
+def test_ct_backup_refuses_existing_backup_directory(tmp_path):
+    from aml_upgrade.merge.ct_safety import create_ct_backup
+
+    ct_dir = tmp_path / "customer_target"
+    ct_dir.mkdir()
+    (ct_dir / "Action.xml").write_text("<AML/>", encoding="utf-8")
+
+    backup_dir = tmp_path / "ct_backup"
+    backup_dir.mkdir()
+
+    with pytest.raises(FileExistsError):
+        create_ct_backup(ct_dir, backup_dir)
