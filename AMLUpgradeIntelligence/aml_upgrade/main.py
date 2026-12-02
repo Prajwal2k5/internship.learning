@@ -362,22 +362,58 @@ def main():
         help="Directory for generated Customer Target XML.",
     )
 
+    parser.add_argument(
+        "--orchestrated",
+        action="store_true",
+        help="Run the pipeline using LangGraph with SQLite checkpointing.",
+    )
+
+    parser.add_argument(
+        "--thread-id",
+        default="aml-upgrade-default",
+        help="LangGraph checkpoint thread ID. Use a new ID for a fresh run.",
+    )
+
+    parser.add_argument(
+        "--checkpoint-db",
+        default="outputs/checkpoints/aml_pipeline.sqlite",
+        help="SQLite database used to persist LangGraph checkpoints.",
+    )
+
     args = parser.parse_args()
 
     try:
-        run_pipeline(
-            Path(args.input_root).expanduser(),
-            Path(args.reports).expanduser(),
-            Path(args.merge_output).expanduser(),
-            Path(args.ct_output).expanduser(),
-        )
+        input_root = Path(args.input_root).expanduser()
+        reports = Path(args.reports).expanduser()
+        merge_output = Path(args.merge_output).expanduser()
+        ct_output = Path(args.ct_output).expanduser()
+
+        if args.orchestrated:
+            from aml_upgrade.orchestration.graph import (
+                run_orchestrated_pipeline,
+            )
+
+            run_orchestrated_pipeline(
+                input_root=input_root,
+                report_dir=reports,
+                merge_dir=merge_output,
+                ct_output_dir=ct_output,
+                checkpoint_db=Path(args.checkpoint_db).expanduser(),
+                thread_id=args.thread_id,
+            )
+        else:
+            run_pipeline(
+                input_root,
+                reports,
+                merge_output,
+                ct_output,
+            )
 
     except Exception as exc:
         parser.exit(
             1,
             f"\nAML pipeline failed: {type(exc).__name__}: {exc}\n",
         )
-
 
 if __name__ == "__main__":
     main()
