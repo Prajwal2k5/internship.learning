@@ -1,5 +1,4 @@
-﻿
-import argparse
+﻿import argparse
 import json
 import os
 import tempfile
@@ -23,6 +22,7 @@ from aml_upgrade.validation.aml_validator import (
     generate_validation_report,
 )
 from aml_upgrade.merge.merge_runner import run_merge
+from aml_upgrade.merge.ct_generator import run_ct_generation
 
 
 def save_json(path, data):
@@ -41,26 +41,61 @@ def save_json(path, data):
             json.dump(data, file, indent=2, ensure_ascii=False)
 
         os.replace(temporary_path, path)
+
     finally:
         if temporary_path and temporary_path.exists():
             temporary_path.unlink()
 
 
-def run_pipeline(input_root, report_dir, merge_dir):
-    input_root = input_root.resolve()
-    report_dir = report_dir.resolve()
-    merge_dir = merge_dir.resolve()
+def _paths_overlap(first, second):
+    """Return True if either path contains the other."""
+    return (
+        first == second
+        or first in second.parents
+        or second in first.parents
+    )
+
+
+def run_pipeline(
+    input_root,
+    report_dir,
+    merge_dir,
+    ct_output_dir="outputs/customer_target_pipeline",
+):
+    input_root = Path(input_root).resolve()
+    report_dir = Path(report_dir).resolve()
+    merge_dir = Path(merge_dir).resolve()
+    ct_output_dir = Path(ct_output_dir).resolve()
 
     if not input_root.is_dir():
         raise FileNotFoundError(
             f"AML input directory not found: {input_root}"
         )
 
-    for destination in (report_dir, merge_dir):
-        if destination == input_root or input_root in destination.parents:
+    destinations = {
+        "reports": report_dir,
+        "merge": merge_dir,
+        "customer_target": ct_output_dir,
+    }
+
+    # All generated output must remain outside the original input snapshots.
+    for name, destination in destinations.items():
+        if _paths_overlap(input_root, destination):
             raise ValueError(
-                "Report and merge outputs must remain outside input_data."
+                f"The {name} output directory must remain separate "
+                "from input_data."
             )
+
+    # CT output must not overlap reports or merge artifacts.
+    if _paths_overlap(ct_output_dir, report_dir):
+        raise ValueError(
+            "Customer Target output must not overlap the reports directory."
+        )
+
+    if _paths_overlap(ct_output_dir, merge_dir):
+        raise ValueError(
+            "Customer Target output must not overlap the merge directory."
+        )
 
     report_dir.mkdir(parents=True, exist_ok=True)
 
@@ -74,8 +109,10 @@ def run_pipeline(input_root, report_dir, merge_dir):
     print("\n========== AML UPGRADE PIPELINE ==========\n")
 
     # 1. Scan snapshots
-    print("[1/8] Scanning AML snapshots...")
+    print("[1/9] Scanning AML snapshots...")
+
     manifest = scan_snapshots(input_root)
+
     manifest_path = write_manifest(
         manifest,
         report_dir / "input_manifest.json",
@@ -110,9 +147,11 @@ def run_pipeline(input_root, report_dir, merge_dir):
         )
 
     # 2. File-level comparison
-    print("\n[2/8] Comparing snapshot files...")
+    print("\n[2/9] Comparing snapshot files...")
+
     file_report = generate_file_comparison_report(input_root)
     file_path = report_dir / "file_comparison_report.json"
+
     write_json_report(file_report, file_path)
 
     summary["stages"]["file_comparison"] = {
@@ -122,9 +161,14 @@ def run_pipeline(input_root, report_dir, merge_dir):
     }
 
     # 3. Semantic comparison
-    print("\n[3/8] Running semantic comparison...")
+    print("\n[3/9] Running semantic comparison...")
+
     semantic_path = report_dir / "semantic_comparison_report.json"
-    semantic_report = run_semantic_analysis(input_root, semantic_path)
+
+    semantic_report = run_semantic_analysis(
+        input_root,
+        semantic_path,
+    )
 
     summary["stages"]["semantic_comparison"] = {
         "status": "completed",
@@ -134,9 +178,11 @@ def run_pipeline(input_root, report_dir, merge_dir):
     }
 
     # 4. Dependency and impact analysis
-    print("\n[4/8] Analyzing dependencies and impact...")
+    print("\n[4/9] Analyzing dependencies and impact...")
+
     dependency_report = analyze_dependencies(input_root)
     dependency_path = report_dir / "dependency_impact_report.json"
+
     save_json(dependency_path, dependency_report)
 
     summary["stages"]["dependency_analysis"] = {
@@ -146,9 +192,11 @@ def run_pipeline(input_root, report_dir, merge_dir):
     }
 
     # 5. Risk assessment
-    print("\n[5/8] Calculating upgrade risks...")
+    print("\n[5/9] Calculating upgrade risks...")
+
     risk_report = generate_risk_report(dependency_report)
     risk_path = report_dir / "risk_assessment_report.json"
+
     save_json(risk_path, risk_report)
 
     summary["stages"]["risk_assessment"] = {
@@ -158,9 +206,11 @@ def run_pipeline(input_root, report_dir, merge_dir):
     }
 
     # 6. Structural validation
-    print("\n[6/8] Validating AML snapshots...")
+    print("\n[6/9] Validating AML snapshots...")
+
     validation_report = generate_validation_report(input_root)
     validation_path = report_dir / "validation_report.json"
+
     save_json(validation_path, validation_report)
 
     validation_failures = []
@@ -174,6 +224,7 @@ def run_pipeline(input_root, report_dir, merge_dir):
                 validation_failures.append(
                     f"{customer['customer_id']}/{snapshot_name}: {status}"
                 )
+
             elif status == "PASS_WITH_WARNINGS":
                 validation_warnings.append(
                     f"{customer['customer_id']}/{snapshot_name}: "
@@ -191,8 +242,12 @@ def run_pipeline(input_root, report_dir, merge_dir):
     summary["warnings"].extend(validation_warnings)
 
     # 7. Conservative merge
-    print("\n[7/8] Generating merge candidates and audit artifacts...")
-    merge_result = run_merge(semantic_path, merge_dir)
+    print("\n[7/9] Generating merge candidates and audit artifacts...")
+
+    merge_result = run_merge(
+        semantic_path,
+        merge_dir,
+    )
 
     summary["stages"]["merge"] = {
         "status": "completed",
@@ -206,7 +261,8 @@ def run_pipeline(input_root, report_dir, merge_dir):
     }
 
     # 8. Identity, rename/move and readable reports
-    print("\n[8/8] Generating Week 2 reports...")
+    print("\n[8/9] Generating Week 2 reports...")
+
     week2_result = generate_week2_deliverables(
         input_root,
         report_dir,
@@ -217,8 +273,29 @@ def run_pipeline(input_root, report_dir, merge_dir):
         **week2_result,
     }
 
+    # 9. Customer Target generation
+    print("\n[9/9] Generating Customer Target XML...")
+
+    journal_path = merge_dir / "operation_journal.json"
+    review_queue_path = merge_dir / "review_queue.json"
+
+    ct_result = run_ct_generation(
+        manifest_path,
+        journal_path,
+        review_queue_path,
+        ct_output_dir,
+    )
+
+    summary["stages"]["customer_target_generation"] = {
+        "status": "completed",
+        **ct_result,
+        "source_xml_modified": False,
+        "deployment_ready": False,
+    }
+
     # Save final pipeline summary
     summary_path = report_dir / "pipeline_summary.json"
+
     save_json(summary_path, summary)
 
     print("\n========== PIPELINE COMPLETED ==========")
@@ -227,17 +304,31 @@ def run_pipeline(input_root, report_dir, merge_dir):
     print(f"Merge review items: {merge_result['review_items']}")
     print(f"Merge conflicts: {merge_result['conflicts']}")
     print(f"Validation findings: {len(summary['warnings'])}")
+
     print(
         "Identity records: "
         f"{week2_result['identity_records']}"
     )
+
     print(
         "Duplicate identity groups: "
         f"{week2_result['duplicate_groups']}"
     )
+
+    print(
+        "CT XML files generated: "
+        f"{ct_result['xml_files_generated']}"
+    )
+
+    print(
+        "CT status: "
+        f"{ct_result['status']}"
+    )
+
     print(f"\nSummary: {summary_path}")
     print(f"Merge artifacts: {merge_dir}")
     print(f"Week 2 reports: {report_dir}")
+    print(f"Customer Target: {ct_output_dir}")
 
     return summary
 
@@ -246,20 +337,29 @@ def main():
     parser = argparse.ArgumentParser(
         description="Run the complete AML upgrade intelligence pipeline."
     )
+
     parser.add_argument(
         "--input-root",
         default="input_data",
         help="Directory containing customer AML snapshots.",
     )
+
     parser.add_argument(
         "--reports",
         default="reports",
         help="Directory for generated JSON reports.",
     )
+
     parser.add_argument(
         "--merge-output",
         default="outputs/merge_run",
         help="Directory for merge candidates and audit artifacts.",
+    )
+
+    parser.add_argument(
+        "--ct-output",
+        default="outputs/customer_target_pipeline",
+        help="Directory for generated Customer Target XML.",
     )
 
     args = parser.parse_args()
@@ -269,7 +369,9 @@ def main():
             Path(args.input_root).expanduser(),
             Path(args.reports).expanduser(),
             Path(args.merge_output).expanduser(),
+            Path(args.ct_output).expanduser(),
         )
+
     except Exception as exc:
         parser.exit(
             1,
