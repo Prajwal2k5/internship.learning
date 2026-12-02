@@ -1,4 +1,5 @@
-﻿from __future__ import annotations
+﻿
+from __future__ import annotations
 
 import hashlib
 import json
@@ -22,6 +23,11 @@ from aml_upgrade.risk.risk_scorer import generate_risk_report
 from aml_upgrade.validation.aml_validator import generate_validation_report
 from aml_upgrade.merge.merge_runner import run_merge
 from aml_upgrade.merge.ct_generator import run_ct_generation
+from aml_upgrade.explanations.impact_explainer import (
+    generate_explanation_report,
+    load_json,
+    write_report,
+)
 
 from aml_upgrade.main import save_json, _paths_overlap
 
@@ -36,6 +42,7 @@ class PipelineState(TypedDict, total=False):
     dependency_path: str
     journal_path: str
     review_queue_path: str
+    explanation_path: str
     stages: dict[str, dict[str, Any]]
     warnings: list[str]
     total_files: int
@@ -56,7 +63,9 @@ def _validate_paths(state: PipelineState) -> None:
     input_root, report_dir, merge_dir, ct_dir = _paths(state)
 
     if not input_root.is_dir():
-        raise FileNotFoundError(f"AML input directory not found: {input_root}")
+        raise FileNotFoundError(
+            f"AML input directory not found: {input_root}"
+        )
 
     destinations = {
         "reports": report_dir,
@@ -67,17 +76,26 @@ def _validate_paths(state: PipelineState) -> None:
     for name, destination in destinations.items():
         if _paths_overlap(input_root, destination):
             raise ValueError(
-                f"The {name} output directory must remain separate from input_data."
+                f"The {name} output directory must remain separate "
+                "from input_data."
             )
 
     if _paths_overlap(ct_dir, report_dir):
-        raise ValueError("Customer Target output must not overlap reports.")
+        raise ValueError(
+            "Customer Target output must not overlap reports."
+        )
 
     if _paths_overlap(ct_dir, merge_dir):
-        raise ValueError("Customer Target output must not overlap merge artifacts.")
+        raise ValueError(
+            "Customer Target output must not overlap merge artifacts."
+        )
 
 
-def _stage(state: PipelineState, name: str, result: dict[str, Any]) -> dict:
+def _stage(
+    state: PipelineState,
+    name: str,
+    result: dict[str, Any],
+) -> dict:
     stages = dict(state.get("stages", {}))
     stages[name] = {"status": "completed", **result}
     return {"stages": stages}
@@ -85,9 +103,13 @@ def _stage(state: PipelineState, name: str, result: dict[str, Any]) -> dict:
 
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
+
     with path.open("rb") as source:
-        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+        for chunk in iter(
+            lambda: source.read(1024 * 1024), b""
+        ):
             digest.update(chunk)
+
     return digest.hexdigest()
 
 
@@ -105,11 +127,15 @@ def _ct_fingerprint(
 
 def scan_node(state: PipelineState) -> dict:
     _validate_paths(state)
+
     input_root, report_dir, _, _ = _paths(state)
     report_dir.mkdir(parents=True, exist_ok=True)
 
     manifest = scan_snapshots(input_root)
-    manifest_path = write_manifest(manifest, report_dir / "input_manifest.json")
+    manifest_path = write_manifest(
+        manifest,
+        report_dir / "input_manifest.json",
+    )
 
     total_files = 0
     invalid_files = 0
@@ -117,11 +143,14 @@ def scan_node(state: PipelineState) -> dict:
     for customer in manifest.customers:
         for snapshot in customer.snapshots:
             total_files += len(snapshot.files)
-            invalid_files += sum(not item.xml_valid for item in snapshot.files)
+            invalid_files += sum(
+                not item.xml_valid for item in snapshot.files
+            )
 
     if invalid_files:
         raise RuntimeError(
-            f"Pipeline stopped: {invalid_files} invalid XML files were found."
+            f"Pipeline stopped: {invalid_files} invalid XML files "
+            "were found."
         )
 
     return {
@@ -140,6 +169,7 @@ def scan_node(state: PipelineState) -> dict:
 
 def file_comparison_node(state: PipelineState) -> dict:
     input_root, report_dir, _, _ = _paths(state)
+
     report = generate_file_comparison_report(input_root)
     path = report_dir / "file_comparison_report.json"
     write_json_report(report, path)
@@ -152,6 +182,7 @@ def file_comparison_node(state: PipelineState) -> dict:
 
 def semantic_node(state: PipelineState) -> dict:
     input_root, report_dir, _, _ = _paths(state)
+
     path = report_dir / "semantic_comparison_report.json"
     report = run_semantic_analysis(input_root, path)
 
@@ -167,6 +198,7 @@ def semantic_node(state: PipelineState) -> dict:
 
 def dependency_node(state: PipelineState) -> dict:
     input_root, report_dir, _, _ = _paths(state)
+
     report = analyze_dependencies(input_root)
     path = report_dir / "dependency_impact_report.json"
     save_json(path, report)
@@ -182,9 +214,13 @@ def dependency_node(state: PipelineState) -> dict:
 
 def risk_node(state: PipelineState) -> dict:
     _, report_dir, _, _ = _paths(state)
+
     dependency_report = json.loads(
-        Path(state["dependency_path"]).read_text(encoding="utf-8")
+        Path(state["dependency_path"]).read_text(
+            encoding="utf-8"
+        )
     )
+
     report = generate_risk_report(dependency_report)
     path = report_dir / "risk_assessment_report.json"
     save_json(path, report)
@@ -197,6 +233,7 @@ def risk_node(state: PipelineState) -> dict:
 
 def validation_node(state: PipelineState) -> dict:
     input_root, report_dir, _, _ = _paths(state)
+
     report = generate_validation_report(input_root)
     path = report_dir / "validation_report.json"
     save_json(path, report)
@@ -211,6 +248,7 @@ def validation_node(state: PipelineState) -> dict:
 
             if status in ("FAIL", "MISSING_SNAPSHOT"):
                 failures.append(f"{label}: {status}")
+
             elif status == "PASS_WITH_WARNINGS":
                 warnings.append(
                     f"{label}: reference warnings require review"
@@ -228,11 +266,16 @@ def validation_node(state: PipelineState) -> dict:
 
 def merge_node(state: PipelineState) -> dict:
     _, _, merge_dir, _ = _paths(state)
+
     result = run_merge(state["semantic_path"], merge_dir)
 
     return {
-        "journal_path": str(merge_dir / "operation_journal.json"),
-        "review_queue_path": str(merge_dir / "review_queue.json"),
+        "journal_path": str(
+            merge_dir / "operation_journal.json"
+        ),
+        "review_queue_path": str(
+            merge_dir / "review_queue.json"
+        ),
         **_stage(state, "merge", {
             "output_directory": result["output_dir"],
             "files_written": result["files_written"],
@@ -247,14 +290,69 @@ def merge_node(state: PipelineState) -> dict:
 
 def week2_node(state: PipelineState) -> dict:
     input_root, report_dir, _, _ = _paths(state)
-    result = generate_week2_deliverables(input_root, report_dir)
+
+    result = generate_week2_deliverables(
+        input_root,
+        report_dir,
+    )
+
     return _stage(state, "week2_reports", result)
 
 
+def impact_explanation_node(state: PipelineState) -> dict:
+    """
+    Generate deterministic explanations from the four
+    existing analysis reports.
 
-def _atomic_json(path: Path, payload: dict[str, Any]) -> None:
+    This node does not recalculate risk or modify CT files.
+    """
+    _, report_dir, _, _ = _paths(state)
+
+    semantic_report = load_json(
+        report_dir / "semantic_comparison_report.json"
+    )
+    dependency_report = load_json(
+        report_dir / "dependency_impact_report.json"
+    )
+    risk_report = load_json(
+        report_dir / "risk_assessment_report.json"
+    )
+    validation_report = load_json(
+        report_dir / "validation_report.json"
+    )
+
+    report = generate_explanation_report(
+        semantic_report,
+        dependency_report,
+        risk_report,
+        validation_report,
+    )
+
+    output_path = report_dir / "impact_explanation_report.json"
+    write_report(report, output_path)
+
+    return {
+        "explanation_path": str(output_path),
+        **_stage(state, "impact_explanations", {
+            "customers_processed": report["customers_processed"],
+            "semantic_records_explained": (
+                report["total_semantic_records"]
+            ),
+            "explanation_engine": report["explanation_engine"],
+            "ai_generated": report["ai_generated"],
+            "report": str(output_path),
+            "deployment_ready": False,
+        }),
+    }
+
+
+def _atomic_json(
+    path: Path,
+    payload: dict[str, Any],
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = None
+
     try:
         with tempfile.NamedTemporaryFile(
             mode="w",
@@ -264,9 +362,16 @@ def _atomic_json(path: Path, payload: dict[str, Any]) -> None:
             delete=False,
         ) as file:
             temporary_path = Path(file.name)
-            json.dump(payload, file, indent=2, ensure_ascii=False)
+            json.dump(
+                payload,
+                file,
+                indent=2,
+                ensure_ascii=False,
+            )
             file.write("\n")
+
         os.replace(temporary_path, path)
+
     finally:
         if temporary_path and temporary_path.exists():
             temporary_path.unlink()
@@ -274,42 +379,59 @@ def _atomic_json(path: Path, payload: dict[str, Any]) -> None:
 
 def ct_node(state: PipelineState) -> dict:
     _, _, _, ct_dir = _paths(state)
+
     manifest_path = Path(state["manifest_path"])
     journal_path = Path(state["journal_path"])
     review_queue_path = Path(state["review_queue_path"])
 
     fingerprint = _ct_fingerprint(
-        manifest_path, journal_path, review_queue_path
+        manifest_path,
+        journal_path,
+        review_queue_path,
     )
 
-    # Store recovery metadata beside CT, not inside the atomically
-    # published CT directory.
-    marker_path = ct_dir.parent / f".{ct_dir.name}.orchestration.json"
+    marker_path = (
+        ct_dir.parent
+        / f".{ct_dir.name}.orchestration.json"
+    )
 
     if ct_dir.exists():
         if not marker_path.is_file():
             raise FileExistsError(
-                "CT output already exists without orchestration recovery metadata. "
-                "It will not be reused or overwritten. Choose a new CT output path."
+                "CT output already exists without orchestration "
+                "recovery metadata. It will not be reused or "
+                "overwritten. Choose a new CT output path."
             )
 
-        marker = json.loads(marker_path.read_text(encoding="utf-8"))
+        marker = json.loads(
+            marker_path.read_text(encoding="utf-8")
+        )
+
         if marker.get("fingerprint") != fingerprint:
             raise RuntimeError(
-                "Existing CT output does not match the current pipeline inputs. "
-                "Choose a new CT output path."
+                "Existing CT output does not match the current "
+                "pipeline inputs. Choose a new CT output path."
             )
 
-        if marker.get("status") not in ("in_progress", "completed"):
-            raise RuntimeError("CT recovery metadata has an invalid status.")
+        if marker.get("status") not in (
+            "in_progress",
+            "completed",
+        ):
+            raise RuntimeError(
+                "CT recovery metadata has an invalid status."
+            )
 
         report_path = ct_dir / "ct_generation_report.json"
+
         if not report_path.is_file():
             raise RuntimeError(
                 "CT output exists but its generation report is missing."
             )
 
-        report = json.loads(report_path.read_text(encoding="utf-8"))
+        report = json.loads(
+            report_path.read_text(encoding="utf-8")
+        )
+
         if report.get("deployment_ready") is not False:
             raise RuntimeError(
                 "Existing CT report has an unexpected approval state."
@@ -317,21 +439,36 @@ def ct_node(state: PipelineState) -> dict:
 
         result = {
             "output_dir": str(ct_dir),
-            "xml_files_generated": len(report.get("generated_xml_files", [])),
-            "xml_files_validated": len(report.get("validated_xml_files", [])),
-            "show_help_updates_applied": report.get("show_help_update_count", 0),
+            "xml_files_generated": len(
+                report.get("generated_xml_files", [])
+            ),
+            "xml_files_validated": len(
+                report.get("validated_xml_files", [])
+            ),
+            "show_help_updates_applied": report.get(
+                "show_help_update_count", 0
+            ),
             "show_help_updates_skipped": len(
                 report.get("show_help_updates_skipped", [])
             ),
             "permission_updates_applied": len(
                 report.get("permission_id_updates_applied", [])
             ),
-            "review_queue_items": report.get("review_queue_count", 0),
-            "status": report.get("status", "GENERATED_NOT_APPROVED"),
+            "review_queue_items": report.get(
+                "review_queue_count", 0
+            ),
+            "status": report.get(
+                "status", "GENERATED_NOT_APPROVED"
+            ),
             "reused_after_checkpoint_interruption": True,
         }
+
     else:
-        marker_path.parent.mkdir(parents=True, exist_ok=True)
+        marker_path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
         _atomic_json(marker_path, {
             "fingerprint": fingerprint,
             "status": "in_progress",
@@ -358,6 +495,7 @@ def ct_node(state: PipelineState) -> dict:
 
 def summary_node(state: PipelineState) -> dict:
     _, report_dir, _, _ = _paths(state)
+
     stages = dict(state.get("stages", {}))
 
     summary = {
@@ -375,10 +513,18 @@ def summary_node(state: PipelineState) -> dict:
     save_json(summary_path, summary)
     summary["summary_report"] = str(summary_path)
 
-    print("\n========== LANGGRAPH PIPELINE COMPLETED ==========")
-    print(f"XML files scanned: {state.get('total_files', 0)}")
-    print(f"Validation findings: {len(state.get('warnings', []))}")
-    print(f"Customer Target: {state['ct_output_dir']}")
+    print(
+        "\n========== LANGGRAPH PIPELINE COMPLETED =========="
+    )
+    print(
+        f"XML files scanned: {state.get('total_files', 0)}"
+    )
+    print(
+        f"Validation findings: {len(state.get('warnings', []))}"
+    )
+    print(
+        f"Customer Target: {state['ct_output_dir']}"
+    )
     print("Deployment ready: No")
     print(f"Summary: {summary_path}")
 
@@ -396,6 +542,10 @@ def build_pipeline_graph(checkpointer=None):
     graph.add_node("validation", validation_node)
     graph.add_node("merge", merge_node)
     graph.add_node("week2_reports", week2_node)
+    graph.add_node(
+        "impact_explanations",
+        impact_explanation_node,
+    )
     graph.add_node("customer_target", ct_node)
     graph.add_node("summary", summary_node)
 
@@ -407,12 +557,12 @@ def build_pipeline_graph(checkpointer=None):
     graph.add_edge("risk_assessment", "validation")
     graph.add_edge("validation", "merge")
     graph.add_edge("merge", "week2_reports")
-    graph.add_edge("week2_reports", "customer_target")
+    graph.add_edge("week2_reports", "impact_explanations")
+    graph.add_edge("impact_explanations", "customer_target")
     graph.add_edge("customer_target", "summary")
     graph.add_edge("summary", END)
 
     return graph.compile(checkpointer=checkpointer)
-
 
 
 def run_orchestrated_pipeline(
@@ -420,9 +570,12 @@ def run_orchestrated_pipeline(
     report_dir: str | Path,
     merge_dir: str | Path,
     ct_output_dir: str | Path,
-    checkpoint_db: str | Path = "outputs/checkpoints/aml_pipeline.sqlite",
+    checkpoint_db: str | Path = (
+        "outputs/checkpoints/aml_pipeline.sqlite"
+    ),
     thread_id: str = "aml-upgrade-default",
 ) -> dict[str, Any]:
+
     if not thread_id.strip():
         raise ValueError("thread_id must not be empty.")
 
@@ -438,43 +591,69 @@ def run_orchestrated_pipeline(
     _validate_paths(initial_state)
 
     database_path = Path(checkpoint_db).resolve()
-    database_path.parent.mkdir(parents=True, exist_ok=True)
-    config = {"configurable": {"thread_id": thread_id}}
+    database_path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
 
-    with SqliteSaver.from_conn_string(str(database_path)) as checkpointer:
-        app = build_pipeline_graph(checkpointer=checkpointer)
+    config = {
+        "configurable": {
+            "thread_id": thread_id,
+        }
+    }
+
+    with SqliteSaver.from_conn_string(
+        str(database_path)
+    ) as checkpointer:
+
+        app = build_pipeline_graph(
+            checkpointer=checkpointer
+        )
+
         saved_state = app.get_state(config)
 
         if saved_state.values:
-            # A thread is tied to its original paths. Do not resume it
-            # against a different input or output directory.
             for key in (
                 "input_root",
                 "report_dir",
                 "merge_dir",
                 "ct_output_dir",
             ):
-                if saved_state.values.get(key) != initial_state[key]:
+                if (
+                    saved_state.values.get(key)
+                    != initial_state[key]
+                ):
                     raise ValueError(
-                        f"Checkpoint thread '{thread_id}' belongs to a "
-                        f"different {key}. Use a new thread_id."
+                        f"Checkpoint thread '{thread_id}' "
+                        f"belongs to a different {key}. "
+                        "Use a new thread_id."
                     )
 
             if not saved_state.next:
                 if "final_summary" in saved_state.values:
                     return saved_state.values["final_summary"]
+
                 raise RuntimeError(
-                    "This checkpoint thread has no pending graph node "
-                    "and no completed summary. Use a new thread_id."
+                    "This checkpoint thread has no pending "
+                    "graph node and no completed summary. "
+                    "Use a new thread_id."
                 )
 
             print(
                 f"Resuming LangGraph thread '{thread_id}' "
                 f"from node: {saved_state.next}"
             )
+
             result = app.invoke(None, config=config)
+
         else:
-            print(f"Starting new LangGraph thread '{thread_id}'.")
-            result = app.invoke(initial_state, config=config)
+            print(
+                f"Starting new LangGraph thread '{thread_id}'."
+            )
+
+            result = app.invoke(
+                initial_state,
+                config=config,
+            )
 
     return result.get("final_summary", result)
