@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 from typing import Any, TypedDict
 
+from dotenv import load_dotenv
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
@@ -301,11 +302,14 @@ def week2_node(state: PipelineState) -> dict:
 
 def impact_explanation_node(state: PipelineState) -> dict:
     """
-    Generate deterministic explanations from the four
-    existing analysis reports.
+    Generate deterministic explanations with optional Gemini enhancement.
 
-    This node does not recalculate risk or modify CT files.
+    Gemini explains existing analysis results only. It does not make
+    risk, merge, approval, or deployment decisions.
     """
+    # Load project environment variables before selecting the engine.
+    load_dotenv()
+
     _, report_dir, _, _ = _paths(state)
 
     semantic_report = load_json(
@@ -328,21 +332,46 @@ def impact_explanation_node(state: PipelineState) -> dict:
         validation_report,
     )
 
-    output_path = report_dir / "impact_explanation_report.json"
+    requested_engine = os.getenv(
+        "AML_EXPLANATION_ENGINE",
+        "deterministic",
+    ).strip().lower()
+
+    if requested_engine == "gemini":
+        output_name = "impact_explanation_report_gemini.json"
+    else:
+        output_name = "impact_explanation_report.json"
+
+    output_path = report_dir / output_name
     write_report(report, output_path)
+
+    stage_result: dict[str, Any] = {
+        "customers_processed": report["customers_processed"],
+        "semantic_records_explained": (
+            report["total_semantic_records"]
+        ),
+        "explanation_engine": report["explanation_engine"],
+        "ai_generated": report["ai_generated"],
+        "report": str(output_path),
+        "deployment_ready": False,
+    }
+
+    if "gemini_batches_succeeded" in report:
+        stage_result["gemini_batches_succeeded"] = (
+            report["gemini_batches_succeeded"]
+        )
+        stage_result["gemini_batches_failed"] = (
+            report["gemini_batches_failed"]
+        )
+
+    if report.get("gemini_fallback_reason"):
+        stage_result["gemini_fallback_reason"] = (
+            report["gemini_fallback_reason"]
+        )
 
     return {
         "explanation_path": str(output_path),
-        **_stage(state, "impact_explanations", {
-            "customers_processed": report["customers_processed"],
-            "semantic_records_explained": (
-                report["total_semantic_records"]
-            ),
-            "explanation_engine": report["explanation_engine"],
-            "ai_generated": report["ai_generated"],
-            "report": str(output_path),
-            "deployment_ready": False,
-        }),
+        **_stage(state, "impact_explanations", stage_result),
     }
 
 
@@ -575,6 +604,9 @@ def run_orchestrated_pipeline(
     ),
     thread_id: str = "aml-upgrade-default",
 ) -> dict[str, Any]:
+
+    # Load .env before the graph starts executing its nodes.
+    load_dotenv()
 
     if not thread_id.strip():
         raise ValueError("thread_id must not be empty.")

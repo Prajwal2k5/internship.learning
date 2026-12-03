@@ -1,4 +1,5 @@
-﻿import json
+﻿
+import json
 from pathlib import Path
 
 import pytest
@@ -50,11 +51,72 @@ def test_graph_contains_all_pipeline_nodes():
         "validation",
         "merge",
         "week2_reports",
+        "impact_explanations",
         "customer_target",
         "summary",
     }
 
     assert expected.issubset(set(graph.nodes))
+
+
+def test_impact_explanation_node_uses_gemini_report_name(
+    tmp_path,
+    monkeypatch,
+):
+    state = make_ct_state(tmp_path)
+    report_dir = Path(state["report_dir"])
+
+    # Create the four source reports required by the node.
+    source_reports = [
+        "semantic_comparison_report.json",
+        "dependency_impact_report.json",
+        "risk_assessment_report.json",
+        "validation_report.json",
+    ]
+
+    for name in source_reports:
+        (report_dir / name).write_text(
+            "{}",
+            encoding="utf-8",
+        )
+
+    monkeypatch.setenv("AML_EXPLANATION_ENGINE", "gemini")
+
+    fake_report = {
+        "customers_processed": 2,
+        "total_semantic_records": 113,
+        "explanation_engine": "gemini",
+        "ai_generated": True,
+        "gemini_batches_succeeded": 6,
+        "gemini_batches_failed": 0,
+        "customers": [],
+        "deployment_ready": False,
+    }
+
+    monkeypatch.setattr(
+        orchestration,
+        "generate_explanation_report",
+        lambda *args, **kwargs: fake_report,
+    )
+
+    result = orchestration.impact_explanation_node(state)
+
+    expected_path = (
+        report_dir / "impact_explanation_report_gemini.json"
+    )
+
+    assert expected_path.is_file()
+    assert result["explanation_path"] == str(expected_path)
+
+    stage = result["stages"]["impact_explanations"]
+
+    assert stage["status"] == "completed"
+    assert stage["explanation_engine"] == "gemini"
+    assert stage["ai_generated"] is True
+    assert stage["semantic_records_explained"] == 113
+    assert stage["gemini_batches_succeeded"] == 6
+    assert stage["gemini_batches_failed"] == 0
+    assert stage["deployment_ready"] is False
 
 
 def test_ct_fingerprint_changes_when_input_changes(tmp_path):
@@ -181,7 +243,10 @@ def test_ct_node_refuses_existing_output_without_marker(tmp_path):
     ct_dir = Path(state["ct_output_dir"])
     ct_dir.mkdir()
 
-    with pytest.raises(FileExistsError, match="without orchestration recovery metadata"):
+    with pytest.raises(
+        FileExistsError,
+        match="without orchestration recovery metadata",
+    ):
         orchestration.ct_node(state)
 
 
@@ -201,6 +266,7 @@ def test_ct_node_refuses_marker_for_different_inputs(tmp_path):
 
     with pytest.raises(RuntimeError, match="does not match"):
         orchestration.ct_node(state)
+
 
 def test_sqlite_checkpoint_resumes_from_interrupted_node(tmp_path):
     from typing import TypedDict

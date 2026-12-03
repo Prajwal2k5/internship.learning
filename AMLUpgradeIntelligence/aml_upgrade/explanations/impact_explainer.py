@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import argparse
@@ -6,6 +5,8 @@ import json
 import os
 import tempfile
 from collections import Counter
+
+from dotenv import load_dotenv
 from pathlib import Path
 from typing import Any
 
@@ -136,7 +137,6 @@ def explain_validation(customer: dict[str, Any]) -> dict[str, Any]:
         duplicates = result.get("duplicate_identities", [])
         missing = result.get("missing_identity_records", [])
         unresolved = result.get("unresolved_reference_warnings", [])
-
         status = result.get("validation_status", "UNKNOWN")
 
         explanation = f"Validation status: {status}."
@@ -180,7 +180,6 @@ def build_customer_explanation(
     risk_customer: dict,
     validation_customer: dict,
 ) -> dict[str, Any]:
-
     explained_records = [
         explain_semantic_record(record)
         for record in semantic_records
@@ -201,7 +200,6 @@ def build_customer_explanation(
         ).get(name, {})
 
         recommendations = list(risk.get("recommendations", []))
-
         validation_findings = []
 
         for snapshot, result in validation_customer.get(
@@ -254,7 +252,6 @@ def generate_explanation_report(
     risk_report: dict,
     validation_report: dict,
 ) -> dict[str, Any]:
-
     dependency_customers = index_customers(dependency_report)
     risk_customers = index_customers(risk_report)
     validation_customers = index_customers(validation_report)
@@ -286,7 +283,9 @@ def generate_explanation_report(
             )
         )
 
-    return {
+    # Always build deterministic explanations first. They remain available
+    # even when Gemini is enabled or the Gemini request fails.
+    report: dict[str, Any] = {
         "report_type": "AML Upgrade Impact Explanation",
         "schema_version": 1,
         "explanation_engine": "deterministic",
@@ -311,6 +310,101 @@ def generate_explanation_report(
             "warnings and are not automatically treated as broken."
         ),
     }
+
+    requested_engine = os.getenv(
+        "AML_EXPLANATION_ENGINE", "deterministic"
+    ).strip().lower()
+
+    # Deterministic mode is the default and requires no Gemini credentials.
+    if requested_engine != "gemini":
+        return report
+
+    try:
+        from aml_upgrade.explanations.gemini_provider import (
+            generate_batch_explanations,
+        )
+    except Exception as exc:
+        report["gemini_batches_succeeded"] = 0
+        report["gemini_batches_failed"] = 0
+        report["gemini_fallback_reason"] = type(exc).__name__
+        return report
+
+    batch_size = 20
+    succeeded = 0
+    failed = 0
+    failure_types: set[str] = set()
+
+    # Only these already-extracted analysis fields are sent to Gemini.
+    # Raw AML/XML payloads and source documents are deliberately excluded.
+    safe_fields = (
+        "identity_key",
+        "item_type",
+        "item_id",
+        "classification",
+        "presence_classification",
+        "customer_changed_fields",
+        "vendor_changed_fields",
+        "conflicting_fields",
+        "ambiguous_structure_paths",
+        "occurrences",
+    )
+
+    for customer in customers:
+        records = customer.get("semantic_records", [])
+
+        for start in range(0, len(records), batch_size):
+            batch = records[start:start + batch_size]
+
+            # record_index is local to this batch because the provider
+            # validates and returns one explanation per batch record.
+            safe_batch = [
+                {
+                    "record_index": index,
+                    **{
+                        field: record.get(field)
+                        for field in safe_fields
+                    },
+                }
+                for index, record in enumerate(batch)
+            ]
+
+            try:
+                explanations = generate_batch_explanations(safe_batch)
+
+                if len(explanations) != len(batch):
+                    raise ValueError(
+                        "Gemini returned an unexpected number of explanations."
+                    )
+
+                for record, explanation in zip(batch, explanations):
+                    cleaned = explanation.strip()
+                    if not cleaned:
+                        raise ValueError(
+                            "Gemini returned an empty explanation."
+                        )
+                    # Preserve the deterministic 'explanation' field and
+                    # store the AI version separately for traceability.
+                    record["ai_explanation"] = cleaned
+
+                succeeded += 1
+
+            except Exception as exc:
+                # Never fail the report because of a provider/API problem.
+                # Existing deterministic explanations remain untouched.
+                failed += 1
+                failure_types.add(type(exc).__name__)
+
+    report["gemini_batches_succeeded"] = succeeded
+    report["gemini_batches_failed"] = failed
+
+    if succeeded:
+        report["explanation_engine"] = "hybrid" if failed else "gemini"
+        report["ai_generated"] = True
+
+    if failed:
+        report["gemini_fallback_reason"] = ", ".join(sorted(failure_types))
+
+    return report
 
 
 def write_report(report: dict, output_path: Path) -> None:
@@ -337,8 +431,16 @@ def write_report(report: dict, output_path: Path) -> None:
 
 
 def main() -> None:
+    # Load project .env only for CLI execution. Unit tests that call
+    # generate_explanation_report() directly remain deterministic unless
+    # AML_EXPLANATION_ENGINE is explicitly set in their environment.
+    load_dotenv()
+
     parser = argparse.ArgumentParser(
-        description="Generate deterministic AML upgrade impact explanations."
+        description=(
+            "Generate AML upgrade impact explanations using deterministic "
+            "rules, with optional Gemini enhancement."
+        )
     )
 
     parser.add_argument(
@@ -381,7 +483,16 @@ def main() -> None:
     print("AML impact explanations generated.")
     print(f"Customers processed: {report['customers_processed']}")
     print(f"Semantic records explained: {report['total_semantic_records']}")
-    print("Explanation engine: deterministic")
+    print(f"Explanation engine: {report['explanation_engine']}")
+    print(f"AI-generated explanations: {report['ai_generated']}")
+    if "gemini_batches_succeeded" in report:
+        print(
+            "Gemini batches: "
+            f"{report['gemini_batches_succeeded']} succeeded, "
+            f"{report['gemini_batches_failed']} failed"
+        )
+    if report.get("gemini_fallback_reason"):
+        print(f"Gemini fallback: {report['gemini_fallback_reason']}")
     print(f"Report saved to: {args.output.resolve()}")
 
 

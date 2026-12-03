@@ -1,0 +1,25 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets and environment files
+.env
+.env.*
+
+# Local databases
+*.db
+
+# MiniPLM generated files
+MiniPLM/uploads/*
+!MiniPLM/uploads/.gitkeep
+MiniPLM/vector_store/*
+!MiniPLM/vector_store/.gitkeep
+
+# IDE files
+.vscode/
+.idea/
