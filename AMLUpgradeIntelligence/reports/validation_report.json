@@ -1,0 +1,1988 @@
+{
+  "report_type": "AML Structural Validation",
+  "customers_processed": 2,
+  "customers": [
+    {
+      "customer_id": "Customer_1",
+      "snapshots": {
+        "StandardSource": {
+          "snapshot": "StandardSource",
+          "xml_files_checked": 5,
+          "unique_identity_count": 73,
+          "identity_occurrence_count": 75,
+          "duplicate_identities": [
+            {
+              "identity": "Field:40ED4CA826AF40339732F40904F3F70D",
+              "occurrences": 2
+            },
+            {
+              "identity": "Field:9C482327A725444790141F048978CBA6",
+              "occurrences": 2
+            }
+          ],
+          "missing_identity_records": [],
+          "query_items_excluded": [
+            {
+              "file": "Action.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Action.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Action.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Property"
+            },
+            {
+              "file": "Alias.xml",
+              "item_type": "Property"
+            }
+          ],
+          "references_checked": 122,
+          "unresolved_reference_warnings": [
+            {
+              "source_item": "Form:0F5007E134334E8AAB917254CBC5E8FE",
+              "target_type": "Permission",
+              "target_id": "49D3E3F02E1E4CA49D19EBE53ECD4F09",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1AD4D508A93A40358BE2909C543D075D",
+              "target_type": "Property",
+              "target_id": "5759D76EB2384B27911CBBBB460FC85C",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:74E2CD0AF9644C499B949CA2AD8C0A60",
+              "target_type": "Property",
+              "target_id": "02EC9F6B56DD4F4690F1947D3F882726",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:6A58197246F1423989988B59BE43ADE9",
+              "target_type": "Property",
+              "target_id": "2694AA952D77446995ECA12C3348771A",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:E5EF2E9B365F47328EB1DBAD072BD134",
+              "target_type": "Property",
+              "target_id": "92BB5515156846D7873BD475F63139C5",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:EFD702AAF18F4295B5987F28A88D1B62",
+              "target_type": "Property",
+              "target_id": "4FDB507A65534284B573742A7494FC33",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:21FE2D53595D4F3D85463C0A4AEDB2A4",
+              "target_type": "Property",
+              "target_id": "E0591AAB06F74AD8B39C669ED3A67743",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:616FC41D036447FFAA9D974966E2BF96",
+              "target_type": "Property",
+              "target_id": "C8C910CF970B4EB59594E0ECE50646F7",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:8CB699DE6DF94A3D826B47F9EF806634",
+              "target_type": "Property",
+              "target_id": "946337D19F60436385AD99F01E45CEEE",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:47E92236DA564E399AAC8130EB475281",
+              "target_type": "Property",
+              "target_id": "7D7A0949E506485EA84466D2A52731A9",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:DED355264A074CD088E92B35E14A026A",
+              "target_type": "Property",
+              "target_id": "930DAA4936AF47319BDA58F304050497",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:B23CB753A58B4BAC8D17C180D0B16432",
+              "target_type": "Property",
+              "target_id": "1FDDDA0F085F4513986285D19B5CE536",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F438BF67BB9344A0900F6D8E482FEE12",
+              "target_type": "Property",
+              "target_id": "FFFF2B99F19449499E90D3F80065B619",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D04502E5AC4243C1AEFFEDB9E6B680ED",
+              "target_type": "Property",
+              "target_id": "37592EFC4F4245C1875205C74688F04B",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:78E05361380D43C88E01E528D2D63250",
+              "target_type": "Property",
+              "target_id": "06A3B40461B845D79FE70CC705781476",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:E722C242807749B2951C8FDEC6649E56",
+              "target_type": "Property",
+              "target_id": "0C5623F701AD42179F463FF064CCC198",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1C2AAA57BE0A4187B591FBC14AD92598",
+              "target_type": "Property",
+              "target_id": "D9ECD271DD1045A3B3F3F18CB378B689",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:64640DB780C24F209CA14597EDD8416D",
+              "target_type": "Property",
+              "target_id": "EE03196375FB42FF9F97968704644944",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F8CDDF47103248CA8600DBE038D4EF46",
+              "target_type": "Property",
+              "target_id": "9A4DE219BE174C29AD19EDA047D9D454",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:78F33DB463214711A1F7D915A26BB867",
+              "target_type": "Property",
+              "target_id": "EB33E03A7AD249BD8B596ACD6FF6ACA6",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:FBD83887918149DAA8B8D7C3CBD87F0E",
+              "target_type": "Property",
+              "target_id": "2DA9D033A7014E83B48BC364108EFBA1",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:3D644E2C5E004EBD8D9B776AEFF5CB6A",
+              "target_type": "Property",
+              "target_id": "BF0BDBA9941042F2B9C5CA105532111E",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:275B7E0BC78A4565925C7F31EF7E796D",
+              "target_type": "Property",
+              "target_id": "88E2CE15E57F4B139144DF24ADBB453C",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:E6E0D58EC646486290D7392E7FA8F0C2",
+              "target_type": "Property",
+              "target_id": "6A0F3E3216074697BA8036E3CB483C8F",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:40EF9A138A884C658FAC2F282409A4F3",
+              "target_type": "Property",
+              "target_id": "9121C1F6567E4020A7EFAE7CBD285D8E",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:569972F842334D06B638AF26C3DCCFBE",
+              "target_type": "Property",
+              "target_id": "A532CB37CE634B49B5E20A4477300393",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:775D125B913142DEA66E55F14927B4E5",
+              "target_type": "Property",
+              "target_id": "EC14043935F045C78A8F5619A15A7F86",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:9E1A21EC804C49C0AA3686EBB4E5CD11",
+              "target_type": "Property",
+              "target_id": "1D7D7C56BEB34AABA17EAC34AF6CCE51",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:3A2FDE8E4DDF4440AE1CE27A5E9D2491",
+              "target_type": "Property",
+              "target_id": "C433548FF0AE4760A66C2736241C17DF",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:763D57581FEB4756AF6F0BA67B115C9C",
+              "target_type": "Property",
+              "target_id": "BFCA0A840473468EB98FD92A7E5ADF6D",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7781C38F9EBA4AA18D5545FC14497B1B",
+              "target_type": "Property",
+              "target_id": "7F9C32B12A77484C8FA378E0668D8228",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:53DCD72AEF1547CEABDCB1CD60C2DF93",
+              "target_type": "Property",
+              "target_id": "35EFB1820DB14A7DB7A84A27A0CCC895",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7873854CC07B461BA2AC2B417761B883",
+              "target_type": "Property",
+              "target_id": "6B20CAD2581A4C6397F04EEEAF1D83D9",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:B93A4873D6674BDE9269E11FEAF5F90A",
+              "target_type": "Property",
+              "target_id": "510052618B9C4F54921CE89A16EF802C",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:573896D9C87B4A07B28A820330E9AEE7",
+              "target_type": "Property",
+              "target_id": "C8920BDA504346FF8B44B17AC123B949",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7CFFBBB5D2124AD6AEB65B3139797D7C",
+              "target_type": "Property",
+              "target_id": "650F9BB33B3B48978FDE5BEF70ACDEBD",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:BD8E82B42C114E47A35360FF153B8B5E",
+              "target_type": "Property",
+              "target_id": "CBC87351EF4D429F851EEA630B3EC1EC",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:FFF50371A4644ACD9AC23E8A4F0EE327",
+              "target_type": "Property",
+              "target_id": "5619058201D040BEB563E429E88EB795",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:A54B351EFB0F4B79BC81C8BA5121160C",
+              "target_type": "Property",
+              "target_id": "15105F09F62D48A98CDFC38C1DF16452",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:420492B1B9344FF3A2799EFC9C41604C",
+              "target_type": "Property",
+              "target_id": "B3E893096A4D4626A5CFE9EEE63A7E3E",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:14DA73C082574CFC905B10C409BAC930",
+              "target_type": "Property",
+              "target_id": "79F63F4F9B714A33B513BEBF7C726CE1",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:963974DCCD264AE68F52F4B3D006B1FB",
+              "target_type": "Property",
+              "target_id": "2310638C6170415D8265B1E97926F5AD",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1EED6EC5C74641C283574371D9189A76",
+              "target_type": "Property",
+              "target_id": "35FC2E695A6B424B84A7DE350FB3D779",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:BCDB0AE980FC4E9B85D670D99B52C2D8",
+              "target_type": "Property",
+              "target_id": "AA87D134BF9E4D3F8AE8879C0C7C2F1E",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:DB64ABC203184F53B63B689C346D3F25",
+              "target_type": "Property",
+              "target_id": "25327692AFAC4CE3A142399B3B42D404",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:DC3CF6B901D14A3B859E23E830BB775B",
+              "target_type": "Property",
+              "target_id": "52734244AE2646B3BC0F8429471733CC",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:5E2353EC1C9F469CB86181F9603D220E",
+              "target_type": "Property",
+              "target_id": "452DC0F373E4415E933DFAA0FFBAB850",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0039191262C34D0C8FA0AED8F7E0B514",
+              "target_type": "Property",
+              "target_id": "1B434615610945F8A95FBF53BEFE9FE0",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:040A1D8A63974A44B95019426EC36B7F",
+              "target_type": "Property",
+              "target_id": "FDD2ECEE3BCF4D63B41CDF56D1B03E1C",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1C4EA7E04EBC41F9B583DD94B96C1B28",
+              "target_type": "Property",
+              "target_id": "7A0C019C4F3249A7973B7F31C0FFBB4E",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:20AFF81A9EFD47699513A16E01AD5A45",
+              "target_type": "Property",
+              "target_id": "295E6C9D738342E988F5AAFD2D56C178",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:94D53BF2E15649EEACC84DC8138333EE",
+              "target_type": "Property",
+              "target_id": "59EE4C86ADDA40368ECC8539F2E892EA",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:6B6519034C0D45FBB5289BCE7EFF28FE",
+              "target_type": "Property",
+              "target_id": "596D1D6DEF8B419596DA0801BB2D1D36",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F629C7FC1090498EB746F167C81D83FA",
+              "target_type": "Property",
+              "target_id": "9ADAD5C3000241ADA27881BC2AD84CEB",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            }
+          ],
+          "parse_errors": [],
+          "validation_status": "FAIL"
+        },
+        "CustomerSource": {
+          "snapshot": "CustomerSource",
+          "xml_files_checked": 5,
+          "unique_identity_count": 73,
+          "identity_occurrence_count": 75,
+          "duplicate_identities": [
+            {
+              "identity": "Field:40ED4CA826AF40339732F40904F3F70D",
+              "occurrences": 2
+            },
+            {
+              "identity": "Field:9C482327A725444790141F048978CBA6",
+              "occurrences": 2
+            }
+          ],
+          "missing_identity_records": [],
+          "query_items_excluded": [
+            {
+              "file": "Action.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Action.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Action.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Property"
+            },
+            {
+              "file": "Alias.xml",
+              "item_type": "Property"
+            }
+          ],
+          "references_checked": 122,
+          "unresolved_reference_warnings": [
+            {
+              "source_item": "Form:0F5007E134334E8AAB917254CBC5E8FE",
+              "target_type": "Permission",
+              "target_id": "49D3E3F02E1E4CA49D19EBE53ECD4F09",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1AD4D508A93A40358BE2909C543D075D",
+              "target_type": "Property",
+              "target_id": "5759D76EB2384B27911CBBBB460FC85C",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:74E2CD0AF9644C499B949CA2AD8C0A60",
+              "target_type": "Property",
+              "target_id": "02EC9F6B56DD4F4690F1947D3F882726",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:6A58197246F1423989988B59BE43ADE9",
+              "target_type": "Property",
+              "target_id": "2694AA952D77446995ECA12C3348771A",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:E5EF2E9B365F47328EB1DBAD072BD134",
+              "target_type": "Property",
+              "target_id": "92BB5515156846D7873BD475F63139C5",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:EFD702AAF18F4295B5987F28A88D1B62",
+              "target_type": "Property",
+              "target_id": "4FDB507A65534284B573742A7494FC33",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:21FE2D53595D4F3D85463C0A4AEDB2A4",
+              "target_type": "Property",
+              "target_id": "E0591AAB06F74AD8B39C669ED3A67743",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:616FC41D036447FFAA9D974966E2BF96",
+              "target_type": "Property",
+              "target_id": "C8C910CF970B4EB59594E0ECE50646F7",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:8CB699DE6DF94A3D826B47F9EF806634",
+              "target_type": "Property",
+              "target_id": "946337D19F60436385AD99F01E45CEEE",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:47E92236DA564E399AAC8130EB475281",
+              "target_type": "Property",
+              "target_id": "7D7A0949E506485EA84466D2A52731A9",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:DED355264A074CD088E92B35E14A026A",
+              "target_type": "Property",
+              "target_id": "930DAA4936AF47319BDA58F304050497",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:B23CB753A58B4BAC8D17C180D0B16432",
+              "target_type": "Property",
+              "target_id": "1FDDDA0F085F4513986285D19B5CE536",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F438BF67BB9344A0900F6D8E482FEE12",
+              "target_type": "Property",
+              "target_id": "FFFF2B99F19449499E90D3F80065B619",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D04502E5AC4243C1AEFFEDB9E6B680ED",
+              "target_type": "Property",
+              "target_id": "37592EFC4F4245C1875205C74688F04B",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:78E05361380D43C88E01E528D2D63250",
+              "target_type": "Property",
+              "target_id": "06A3B40461B845D79FE70CC705781476",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:E722C242807749B2951C8FDEC6649E56",
+              "target_type": "Property",
+              "target_id": "0C5623F701AD42179F463FF064CCC198",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1C2AAA57BE0A4187B591FBC14AD92598",
+              "target_type": "Property",
+              "target_id": "D9ECD271DD1045A3B3F3F18CB378B689",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:64640DB780C24F209CA14597EDD8416D",
+              "target_type": "Property",
+              "target_id": "EE03196375FB42FF9F97968704644944",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F8CDDF47103248CA8600DBE038D4EF46",
+              "target_type": "Property",
+              "target_id": "9A4DE219BE174C29AD19EDA047D9D454",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:78F33DB463214711A1F7D915A26BB867",
+              "target_type": "Property",
+              "target_id": "EB33E03A7AD249BD8B596ACD6FF6ACA6",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:FBD83887918149DAA8B8D7C3CBD87F0E",
+              "target_type": "Property",
+              "target_id": "2DA9D033A7014E83B48BC364108EFBA1",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:3D644E2C5E004EBD8D9B776AEFF5CB6A",
+              "target_type": "Property",
+              "target_id": "BF0BDBA9941042F2B9C5CA105532111E",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:275B7E0BC78A4565925C7F31EF7E796D",
+              "target_type": "Property",
+              "target_id": "88E2CE15E57F4B139144DF24ADBB453C",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:E6E0D58EC646486290D7392E7FA8F0C2",
+              "target_type": "Property",
+              "target_id": "6A0F3E3216074697BA8036E3CB483C8F",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:40EF9A138A884C658FAC2F282409A4F3",
+              "target_type": "Property",
+              "target_id": "9121C1F6567E4020A7EFAE7CBD285D8E",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:569972F842334D06B638AF26C3DCCFBE",
+              "target_type": "Property",
+              "target_id": "A532CB37CE634B49B5E20A4477300393",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:775D125B913142DEA66E55F14927B4E5",
+              "target_type": "Property",
+              "target_id": "EC14043935F045C78A8F5619A15A7F86",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:9E1A21EC804C49C0AA3686EBB4E5CD11",
+              "target_type": "Property",
+              "target_id": "1D7D7C56BEB34AABA17EAC34AF6CCE51",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:3A2FDE8E4DDF4440AE1CE27A5E9D2491",
+              "target_type": "Property",
+              "target_id": "C433548FF0AE4760A66C2736241C17DF",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:763D57581FEB4756AF6F0BA67B115C9C",
+              "target_type": "Property",
+              "target_id": "BFCA0A840473468EB98FD92A7E5ADF6D",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7781C38F9EBA4AA18D5545FC14497B1B",
+              "target_type": "Property",
+              "target_id": "7F9C32B12A77484C8FA378E0668D8228",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:53DCD72AEF1547CEABDCB1CD60C2DF93",
+              "target_type": "Property",
+              "target_id": "35EFB1820DB14A7DB7A84A27A0CCC895",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7873854CC07B461BA2AC2B417761B883",
+              "target_type": "Property",
+              "target_id": "6B20CAD2581A4C6397F04EEEAF1D83D9",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:B93A4873D6674BDE9269E11FEAF5F90A",
+              "target_type": "Property",
+              "target_id": "510052618B9C4F54921CE89A16EF802C",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:573896D9C87B4A07B28A820330E9AEE7",
+              "target_type": "Property",
+              "target_id": "C8920BDA504346FF8B44B17AC123B949",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7CFFBBB5D2124AD6AEB65B3139797D7C",
+              "target_type": "Property",
+              "target_id": "650F9BB33B3B48978FDE5BEF70ACDEBD",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:BD8E82B42C114E47A35360FF153B8B5E",
+              "target_type": "Property",
+              "target_id": "CBC87351EF4D429F851EEA630B3EC1EC",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:FFF50371A4644ACD9AC23E8A4F0EE327",
+              "target_type": "Property",
+              "target_id": "5619058201D040BEB563E429E88EB795",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:A54B351EFB0F4B79BC81C8BA5121160C",
+              "target_type": "Property",
+              "target_id": "15105F09F62D48A98CDFC38C1DF16452",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:420492B1B9344FF3A2799EFC9C41604C",
+              "target_type": "Property",
+              "target_id": "B3E893096A4D4626A5CFE9EEE63A7E3E",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:14DA73C082574CFC905B10C409BAC930",
+              "target_type": "Property",
+              "target_id": "79F63F4F9B714A33B513BEBF7C726CE1",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:963974DCCD264AE68F52F4B3D006B1FB",
+              "target_type": "Property",
+              "target_id": "2310638C6170415D8265B1E97926F5AD",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1EED6EC5C74641C283574371D9189A76",
+              "target_type": "Property",
+              "target_id": "35FC2E695A6B424B84A7DE350FB3D779",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:BCDB0AE980FC4E9B85D670D99B52C2D8",
+              "target_type": "Property",
+              "target_id": "AA87D134BF9E4D3F8AE8879C0C7C2F1E",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:DB64ABC203184F53B63B689C346D3F25",
+              "target_type": "Property",
+              "target_id": "25327692AFAC4CE3A142399B3B42D404",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:DC3CF6B901D14A3B859E23E830BB775B",
+              "target_type": "Property",
+              "target_id": "52734244AE2646B3BC0F8429471733CC",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:5E2353EC1C9F469CB86181F9603D220E",
+              "target_type": "Property",
+              "target_id": "452DC0F373E4415E933DFAA0FFBAB850",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0039191262C34D0C8FA0AED8F7E0B514",
+              "target_type": "Property",
+              "target_id": "1B434615610945F8A95FBF53BEFE9FE0",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:040A1D8A63974A44B95019426EC36B7F",
+              "target_type": "Property",
+              "target_id": "FDD2ECEE3BCF4D63B41CDF56D1B03E1C",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1C4EA7E04EBC41F9B583DD94B96C1B28",
+              "target_type": "Property",
+              "target_id": "7A0C019C4F3249A7973B7F31C0FFBB4E",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:20AFF81A9EFD47699513A16E01AD5A45",
+              "target_type": "Property",
+              "target_id": "295E6C9D738342E988F5AAFD2D56C178",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:94D53BF2E15649EEACC84DC8138333EE",
+              "target_type": "Property",
+              "target_id": "59EE4C86ADDA40368ECC8539F2E892EA",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:6B6519034C0D45FBB5289BCE7EFF28FE",
+              "target_type": "Property",
+              "target_id": "596D1D6DEF8B419596DA0801BB2D1D36",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F629C7FC1090498EB746F167C81D83FA",
+              "target_type": "Property",
+              "target_id": "9ADAD5C3000241ADA27881BC2AD84CEB",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            }
+          ],
+          "parse_errors": [],
+          "validation_status": "FAIL"
+        },
+        "StandardTarget": {
+          "snapshot": "StandardTarget",
+          "xml_files_checked": 5,
+          "unique_identity_count": 73,
+          "identity_occurrence_count": 75,
+          "duplicate_identities": [
+            {
+              "identity": "Field:40ED4CA826AF40339732F40904F3F70D",
+              "occurrences": 2
+            },
+            {
+              "identity": "Field:9C482327A725444790141F048978CBA6",
+              "occurrences": 2
+            }
+          ],
+          "missing_identity_records": [],
+          "query_items_excluded": [
+            {
+              "file": "Action.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Action.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Action.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Method"
+            },
+            {
+              "file": "Activity Template.xml",
+              "item_type": "Property"
+            },
+            {
+              "file": "Alias.xml",
+              "item_type": "Property"
+            }
+          ],
+          "references_checked": 122,
+          "unresolved_reference_warnings": [
+            {
+              "source_item": "Form:0F5007E134334E8AAB917254CBC5E8FE",
+              "target_type": "Permission",
+              "target_id": "E902B143591F448F868487447D926B25",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1AD4D508A93A40358BE2909C543D075D",
+              "target_type": "Property",
+              "target_id": "5759D76EB2384B27911CBBBB460FC85C",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:74E2CD0AF9644C499B949CA2AD8C0A60",
+              "target_type": "Property",
+              "target_id": "02EC9F6B56DD4F4690F1947D3F882726",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:6A58197246F1423989988B59BE43ADE9",
+              "target_type": "Property",
+              "target_id": "2694AA952D77446995ECA12C3348771A",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:E5EF2E9B365F47328EB1DBAD072BD134",
+              "target_type": "Property",
+              "target_id": "92BB5515156846D7873BD475F63139C5",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:EFD702AAF18F4295B5987F28A88D1B62",
+              "target_type": "Property",
+              "target_id": "4FDB507A65534284B573742A7494FC33",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:21FE2D53595D4F3D85463C0A4AEDB2A4",
+              "target_type": "Property",
+              "target_id": "E0591AAB06F74AD8B39C669ED3A67743",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:616FC41D036447FFAA9D974966E2BF96",
+              "target_type": "Property",
+              "target_id": "C8C910CF970B4EB59594E0ECE50646F7",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:8CB699DE6DF94A3D826B47F9EF806634",
+              "target_type": "Property",
+              "target_id": "946337D19F60436385AD99F01E45CEEE",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:47E92236DA564E399AAC8130EB475281",
+              "target_type": "Property",
+              "target_id": "7D7A0949E506485EA84466D2A52731A9",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:DED355264A074CD088E92B35E14A026A",
+              "target_type": "Property",
+              "target_id": "930DAA4936AF47319BDA58F304050497",
+              "file": "Action.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:B23CB753A58B4BAC8D17C180D0B16432",
+              "target_type": "Property",
+              "target_id": "1FDDDA0F085F4513986285D19B5CE536",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F438BF67BB9344A0900F6D8E482FEE12",
+              "target_type": "Property",
+              "target_id": "FFFF2B99F19449499E90D3F80065B619",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D04502E5AC4243C1AEFFEDB9E6B680ED",
+              "target_type": "Property",
+              "target_id": "37592EFC4F4245C1875205C74688F04B",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:78E05361380D43C88E01E528D2D63250",
+              "target_type": "Property",
+              "target_id": "06A3B40461B845D79FE70CC705781476",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:E722C242807749B2951C8FDEC6649E56",
+              "target_type": "Property",
+              "target_id": "0C5623F701AD42179F463FF064CCC198",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1C2AAA57BE0A4187B591FBC14AD92598",
+              "target_type": "Property",
+              "target_id": "D9ECD271DD1045A3B3F3F18CB378B689",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:64640DB780C24F209CA14597EDD8416D",
+              "target_type": "Property",
+              "target_id": "EE03196375FB42FF9F97968704644944",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F8CDDF47103248CA8600DBE038D4EF46",
+              "target_type": "Property",
+              "target_id": "9A4DE219BE174C29AD19EDA047D9D454",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:78F33DB463214711A1F7D915A26BB867",
+              "target_type": "Property",
+              "target_id": "EB33E03A7AD249BD8B596ACD6FF6ACA6",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:FBD83887918149DAA8B8D7C3CBD87F0E",
+              "target_type": "Property",
+              "target_id": "2DA9D033A7014E83B48BC364108EFBA1",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:3D644E2C5E004EBD8D9B776AEFF5CB6A",
+              "target_type": "Property",
+              "target_id": "BF0BDBA9941042F2B9C5CA105532111E",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:275B7E0BC78A4565925C7F31EF7E796D",
+              "target_type": "Property",
+              "target_id": "88E2CE15E57F4B139144DF24ADBB453C",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:E6E0D58EC646486290D7392E7FA8F0C2",
+              "target_type": "Property",
+              "target_id": "6A0F3E3216074697BA8036E3CB483C8F",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:40EF9A138A884C658FAC2F282409A4F3",
+              "target_type": "Property",
+              "target_id": "9121C1F6567E4020A7EFAE7CBD285D8E",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:569972F842334D06B638AF26C3DCCFBE",
+              "target_type": "Property",
+              "target_id": "A532CB37CE634B49B5E20A4477300393",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:775D125B913142DEA66E55F14927B4E5",
+              "target_type": "Property",
+              "target_id": "EC14043935F045C78A8F5619A15A7F86",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:9E1A21EC804C49C0AA3686EBB4E5CD11",
+              "target_type": "Property",
+              "target_id": "1D7D7C56BEB34AABA17EAC34AF6CCE51",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:3A2FDE8E4DDF4440AE1CE27A5E9D2491",
+              "target_type": "Property",
+              "target_id": "C433548FF0AE4760A66C2736241C17DF",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:763D57581FEB4756AF6F0BA67B115C9C",
+              "target_type": "Property",
+              "target_id": "BFCA0A840473468EB98FD92A7E5ADF6D",
+              "file": "Activity Template.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7781C38F9EBA4AA18D5545FC14497B1B",
+              "target_type": "Property",
+              "target_id": "7F9C32B12A77484C8FA378E0668D8228",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:53DCD72AEF1547CEABDCB1CD60C2DF93",
+              "target_type": "Property",
+              "target_id": "35EFB1820DB14A7DB7A84A27A0CCC895",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7873854CC07B461BA2AC2B417761B883",
+              "target_type": "Property",
+              "target_id": "6B20CAD2581A4C6397F04EEEAF1D83D9",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:B93A4873D6674BDE9269E11FEAF5F90A",
+              "target_type": "Property",
+              "target_id": "510052618B9C4F54921CE89A16EF802C",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:573896D9C87B4A07B28A820330E9AEE7",
+              "target_type": "Property",
+              "target_id": "C8920BDA504346FF8B44B17AC123B949",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7CFFBBB5D2124AD6AEB65B3139797D7C",
+              "target_type": "Property",
+              "target_id": "650F9BB33B3B48978FDE5BEF70ACDEBD",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:BD8E82B42C114E47A35360FF153B8B5E",
+              "target_type": "Property",
+              "target_id": "CBC87351EF4D429F851EEA630B3EC1EC",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:FFF50371A4644ACD9AC23E8A4F0EE327",
+              "target_type": "Property",
+              "target_id": "5619058201D040BEB563E429E88EB795",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:A54B351EFB0F4B79BC81C8BA5121160C",
+              "target_type": "Property",
+              "target_id": "15105F09F62D48A98CDFC38C1DF16452",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:420492B1B9344FF3A2799EFC9C41604C",
+              "target_type": "Property",
+              "target_id": "B3E893096A4D4626A5CFE9EEE63A7E3E",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:14DA73C082574CFC905B10C409BAC930",
+              "target_type": "Property",
+              "target_id": "79F63F4F9B714A33B513BEBF7C726CE1",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:963974DCCD264AE68F52F4B3D006B1FB",
+              "target_type": "Property",
+              "target_id": "2310638C6170415D8265B1E97926F5AD",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1EED6EC5C74641C283574371D9189A76",
+              "target_type": "Property",
+              "target_id": "35FC2E695A6B424B84A7DE350FB3D779",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:BCDB0AE980FC4E9B85D670D99B52C2D8",
+              "target_type": "Property",
+              "target_id": "AA87D134BF9E4D3F8AE8879C0C7C2F1E",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:DB64ABC203184F53B63B689C346D3F25",
+              "target_type": "Property",
+              "target_id": "25327692AFAC4CE3A142399B3B42D404",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:DC3CF6B901D14A3B859E23E830BB775B",
+              "target_type": "Property",
+              "target_id": "52734244AE2646B3BC0F8429471733CC",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:5E2353EC1C9F469CB86181F9603D220E",
+              "target_type": "Property",
+              "target_id": "452DC0F373E4415E933DFAA0FFBAB850",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0039191262C34D0C8FA0AED8F7E0B514",
+              "target_type": "Property",
+              "target_id": "1B434615610945F8A95FBF53BEFE9FE0",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:040A1D8A63974A44B95019426EC36B7F",
+              "target_type": "Property",
+              "target_id": "FDD2ECEE3BCF4D63B41CDF56D1B03E1C",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:1C4EA7E04EBC41F9B583DD94B96C1B28",
+              "target_type": "Property",
+              "target_id": "7A0C019C4F3249A7973B7F31C0FFBB4E",
+              "file": "Activity.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:20AFF81A9EFD47699513A16E01AD5A45",
+              "target_type": "Property",
+              "target_id": "295E6C9D738342E988F5AAFD2D56C178",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:94D53BF2E15649EEACC84DC8138333EE",
+              "target_type": "Property",
+              "target_id": "59EE4C86ADDA40368ECC8539F2E892EA",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:6B6519034C0D45FBB5289BCE7EFF28FE",
+              "target_type": "Property",
+              "target_id": "596D1D6DEF8B419596DA0801BB2D1D36",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F629C7FC1090498EB746F167C81D83FA",
+              "target_type": "Property",
+              "target_id": "9ADAD5C3000241ADA27881BC2AD84CEB",
+              "file": "Applied Updates.xml",
+              "status": "not_found_in_snapshot"
+            }
+          ],
+          "parse_errors": [],
+          "validation_status": "FAIL"
+        }
+      }
+    },
+    {
+      "customer_id": "Customer_2",
+      "snapshots": {
+        "StandardSource": {
+          "snapshot": "StandardSource",
+          "xml_files_checked": 5,
+          "unique_identity_count": 39,
+          "identity_occurrence_count": 39,
+          "duplicate_identities": [],
+          "missing_identity_records": [],
+          "query_items_excluded": [],
+          "references_checked": 63,
+          "unresolved_reference_warnings": [
+            {
+              "source_item": "Field:D7E12DA6918E4850896B27F5063547A4",
+              "target_type": "Property",
+              "target_id": "DD0B31DBDD47402183495D112CA9247F",
+              "file": "Command.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:AD446E5E457745D4B1475048D18CDE7A",
+              "target_type": "Property",
+              "target_id": "3DA0AB9BFAFC4DFD84A3184952BF3530",
+              "file": "Command.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:6F4A5C8AACEA4C47990B251E33679F9F",
+              "target_type": "Property",
+              "target_id": "95D894EC814E4637B135171AEA3E6A47",
+              "file": "Command.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:422EE2E24A964D54BECA2D0A7E58F82E",
+              "target_type": "Property",
+              "target_id": "56714E584E8B4AF1ADA188FDDBD180A3",
+              "file": "CommandAlias.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:EE6AFA9E91DC4C9CB8351BBE5443291B",
+              "target_type": "Property",
+              "target_id": "E69FFA07CB3B4E53B00CA02F5B7F78DF",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0BD3C3DFB6CA4BE5A6C1F8CCDF9AB32C",
+              "target_type": "Property",
+              "target_id": "87E7F4CDCB9A4AF2B4F4D70C60C3A595",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F314BEC783B54D2C8709E48C5F92795C",
+              "target_type": "Property",
+              "target_id": "E9103184A0244F8ABC484895928BCAA3",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D22A820A5E6E45DAAD8E831BA52B2DAE",
+              "target_type": "Property",
+              "target_id": "5754615100FF4E12A55A92654BB71022",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0AA8D0F7AE574ED7803F83778F4EF553",
+              "target_type": "Property",
+              "target_id": "8DEF6300645B4D2E98F9BB221812C902",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:037855259A7B4A468599F956C60E2F6D",
+              "target_type": "Property",
+              "target_id": "BE14B1ED30714C4CBA9467F1EE0A8E43",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0CB56D0A752A40B88236CA783AE4A2C5",
+              "target_type": "Property",
+              "target_id": "E887ABB3543148E6BD0CC70AC4EEDE90",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:85DA266834204AA086EBCB85EE0BAF4C",
+              "target_type": "Property",
+              "target_id": "CA97C7C85EF846DBB6D4E5ADBB3B49D0",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:C054402B42E040D4997B8E6EC3379F4F",
+              "target_type": "Property",
+              "target_id": "D31271EAFAB940228AE56820C72D0A0C",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:CBF00CA0CCE949498BF80C8380A407D8",
+              "target_type": "Property",
+              "target_id": "1B376B0C8F72447B84CC27B2BB70F33D",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:C93451097CED486B96141E8ABDF347ED",
+              "target_type": "Property",
+              "target_id": "A58201970D5843DABF63472AA2CE014C",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F9842DCAA6884E05B0CD53226A2AC438",
+              "target_type": "Property",
+              "target_id": "29E35196BD8443B2A8A588858A0D0C6F",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D7171C58F2454F5DBF4C88E1F9699DBD",
+              "target_type": "Property",
+              "target_id": "EBE5B2C7BD3B40DFA6D8C1E0BFF761B0",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:12976C73EF364D8998FCEA5BF347754E",
+              "target_type": "Property",
+              "target_id": "9B270CB1E8B74EDF9437EEA2677C01EA",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:CC2EF2E2AC094766A1E7F517BE0FD0B9",
+              "target_type": "Property",
+              "target_id": "A188B67A30324845A7C08D8D595FC7DF",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7C61B2E8CE3B4C0F8CCDA8FCE87813DF",
+              "target_type": "Property",
+              "target_id": "FDF784F8C2D44408B308A612546DFCF8",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:4B8F5BF708A44891A408362D9D2A2E3A",
+              "target_type": "Property",
+              "target_id": "AEAAAD8878A9483495C4CFAA5944EC42",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D9F5F4F3E16F45FAA7F1C9AAB5AC951F",
+              "target_type": "Property",
+              "target_id": "52FA80D0D9674E8487719A8C63BE85FD",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:3A4E737CBF704F45BD16A02E55D95B80",
+              "target_type": "Property",
+              "target_id": "AE1BC7FA90B44A9A9335975A291EE9C0",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:FBF75E51C5734559AE5C5C47BBE2FFC5",
+              "target_type": "Property",
+              "target_id": "58113EEE0D8B439DB9819C080C57C312",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:B618AB93A3454AA4BA3C78DFBEC26859",
+              "target_type": "Property",
+              "target_id": "CEF78045D0D84976AECC0185882C49AE",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:EBD0094BE6DD4ABE8C1DFDF8A843940C",
+              "target_type": "Property",
+              "target_id": "E062412136624E94A55E7B001C2BBDC4",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:2D3AE6EB437540C99002057136055A91",
+              "target_type": "Property",
+              "target_id": "9F4427054F1B466CB64CE5B94972A01D",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:442503CE24564485B88F4DAD4AC795F2",
+              "target_type": "Property",
+              "target_id": "0BE6B173530642269CE2730B83CF9FC6",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:27DBEF7EBFDB4384B0AAADB0A3F65763",
+              "target_type": "Property",
+              "target_id": "3E4AA7CE68754AF88DBF716DD1212986",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            }
+          ],
+          "parse_errors": [],
+          "validation_status": "PASS_WITH_WARNINGS"
+        },
+        "CustomerSource": {
+          "snapshot": "CustomerSource",
+          "xml_files_checked": 5,
+          "unique_identity_count": 39,
+          "identity_occurrence_count": 39,
+          "duplicate_identities": [],
+          "missing_identity_records": [],
+          "query_items_excluded": [],
+          "references_checked": 63,
+          "unresolved_reference_warnings": [
+            {
+              "source_item": "Field:D7E12DA6918E4850896B27F5063547A4",
+              "target_type": "Property",
+              "target_id": "DD0B31DBDD47402183495D112CA9247F",
+              "file": "Command.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:AD446E5E457745D4B1475048D18CDE7A",
+              "target_type": "Property",
+              "target_id": "3DA0AB9BFAFC4DFD84A3184952BF3530",
+              "file": "Command.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:6F4A5C8AACEA4C47990B251E33679F9F",
+              "target_type": "Property",
+              "target_id": "95D894EC814E4637B135171AEA3E6A47",
+              "file": "Command.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:422EE2E24A964D54BECA2D0A7E58F82E",
+              "target_type": "Property",
+              "target_id": "56714E584E8B4AF1ADA188FDDBD180A3",
+              "file": "CommandAlias.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:EE6AFA9E91DC4C9CB8351BBE5443291B",
+              "target_type": "Property",
+              "target_id": "E69FFA07CB3B4E53B00CA02F5B7F78DF",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0BD3C3DFB6CA4BE5A6C1F8CCDF9AB32C",
+              "target_type": "Property",
+              "target_id": "87E7F4CDCB9A4AF2B4F4D70C60C3A595",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F314BEC783B54D2C8709E48C5F92795C",
+              "target_type": "Property",
+              "target_id": "E9103184A0244F8ABC484895928BCAA3",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D22A820A5E6E45DAAD8E831BA52B2DAE",
+              "target_type": "Property",
+              "target_id": "5754615100FF4E12A55A92654BB71022",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0AA8D0F7AE574ED7803F83778F4EF553",
+              "target_type": "Property",
+              "target_id": "8DEF6300645B4D2E98F9BB221812C902",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:037855259A7B4A468599F956C60E2F6D",
+              "target_type": "Property",
+              "target_id": "BE14B1ED30714C4CBA9467F1EE0A8E43",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0CB56D0A752A40B88236CA783AE4A2C5",
+              "target_type": "Property",
+              "target_id": "E887ABB3543148E6BD0CC70AC4EEDE90",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:85DA266834204AA086EBCB85EE0BAF4C",
+              "target_type": "Property",
+              "target_id": "CA97C7C85EF846DBB6D4E5ADBB3B49D0",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:C054402B42E040D4997B8E6EC3379F4F",
+              "target_type": "Property",
+              "target_id": "D31271EAFAB940228AE56820C72D0A0C",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:CBF00CA0CCE949498BF80C8380A407D8",
+              "target_type": "Property",
+              "target_id": "1B376B0C8F72447B84CC27B2BB70F33D",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:C93451097CED486B96141E8ABDF347ED",
+              "target_type": "Property",
+              "target_id": "A58201970D5843DABF63472AA2CE014C",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F9842DCAA6884E05B0CD53226A2AC438",
+              "target_type": "Property",
+              "target_id": "29E35196BD8443B2A8A588858A0D0C6F",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D7171C58F2454F5DBF4C88E1F9699DBD",
+              "target_type": "Property",
+              "target_id": "EBE5B2C7BD3B40DFA6D8C1E0BFF761B0",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:12976C73EF364D8998FCEA5BF347754E",
+              "target_type": "Property",
+              "target_id": "9B270CB1E8B74EDF9437EEA2677C01EA",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:CC2EF2E2AC094766A1E7F517BE0FD0B9",
+              "target_type": "Property",
+              "target_id": "A188B67A30324845A7C08D8D595FC7DF",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7C61B2E8CE3B4C0F8CCDA8FCE87813DF",
+              "target_type": "Property",
+              "target_id": "FDF784F8C2D44408B308A612546DFCF8",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:4B8F5BF708A44891A408362D9D2A2E3A",
+              "target_type": "Property",
+              "target_id": "AEAAAD8878A9483495C4CFAA5944EC42",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D9F5F4F3E16F45FAA7F1C9AAB5AC951F",
+              "target_type": "Property",
+              "target_id": "52FA80D0D9674E8487719A8C63BE85FD",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:3A4E737CBF704F45BD16A02E55D95B80",
+              "target_type": "Property",
+              "target_id": "AE1BC7FA90B44A9A9335975A291EE9C0",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:FBF75E51C5734559AE5C5C47BBE2FFC5",
+              "target_type": "Property",
+              "target_id": "58113EEE0D8B439DB9819C080C57C312",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:B618AB93A3454AA4BA3C78DFBEC26859",
+              "target_type": "Property",
+              "target_id": "CEF78045D0D84976AECC0185882C49AE",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:EBD0094BE6DD4ABE8C1DFDF8A843940C",
+              "target_type": "Property",
+              "target_id": "E062412136624E94A55E7B001C2BBDC4",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:2D3AE6EB437540C99002057136055A91",
+              "target_type": "Property",
+              "target_id": "9F4427054F1B466CB64CE5B94972A01D",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:442503CE24564485B88F4DAD4AC795F2",
+              "target_type": "Property",
+              "target_id": "0BE6B173530642269CE2730B83CF9FC6",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:27DBEF7EBFDB4384B0AAADB0A3F65763",
+              "target_type": "Property",
+              "target_id": "3E4AA7CE68754AF88DBF716DD1212986",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            }
+          ],
+          "parse_errors": [],
+          "validation_status": "PASS_WITH_WARNINGS"
+        },
+        "StandardTarget": {
+          "snapshot": "StandardTarget",
+          "xml_files_checked": 5,
+          "unique_identity_count": 40,
+          "identity_occurrence_count": 40,
+          "duplicate_identities": [],
+          "missing_identity_records": [],
+          "query_items_excluded": [],
+          "references_checked": 65,
+          "unresolved_reference_warnings": [
+            {
+              "source_item": "Field:D7E12DA6918E4850896B27F5063547A4",
+              "target_type": "Property",
+              "target_id": "DD0B31DBDD47402183495D112CA9247F",
+              "file": "Command.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:AD446E5E457745D4B1475048D18CDE7A",
+              "target_type": "Property",
+              "target_id": "3DA0AB9BFAFC4DFD84A3184952BF3530",
+              "file": "Command.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:6F4A5C8AACEA4C47990B251E33679F9F",
+              "target_type": "Property",
+              "target_id": "95D894EC814E4637B135171AEA3E6A47",
+              "file": "Command.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:422EE2E24A964D54BECA2D0A7E58F82E",
+              "target_type": "Property",
+              "target_id": "56714E584E8B4AF1ADA188FDDBD180A3",
+              "file": "CommandAlias.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:EE6AFA9E91DC4C9CB8351BBE5443291B",
+              "target_type": "Property",
+              "target_id": "E69FFA07CB3B4E53B00CA02F5B7F78DF",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0BD3C3DFB6CA4BE5A6C1F8CCDF9AB32C",
+              "target_type": "Property",
+              "target_id": "87E7F4CDCB9A4AF2B4F4D70C60C3A595",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F314BEC783B54D2C8709E48C5F92795C",
+              "target_type": "Property",
+              "target_id": "E9103184A0244F8ABC484895928BCAA3",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D22A820A5E6E45DAAD8E831BA52B2DAE",
+              "target_type": "Property",
+              "target_id": "5754615100FF4E12A55A92654BB71022",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0AA8D0F7AE574ED7803F83778F4EF553",
+              "target_type": "Property",
+              "target_id": "8DEF6300645B4D2E98F9BB221812C902",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:037855259A7B4A468599F956C60E2F6D",
+              "target_type": "Property",
+              "target_id": "BE14B1ED30714C4CBA9467F1EE0A8E43",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:0CB56D0A752A40B88236CA783AE4A2C5",
+              "target_type": "Property",
+              "target_id": "E887ABB3543148E6BD0CC70AC4EEDE90",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:85DA266834204AA086EBCB85EE0BAF4C",
+              "target_type": "Property",
+              "target_id": "CA97C7C85EF846DBB6D4E5ADBB3B49D0",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:C054402B42E040D4997B8E6EC3379F4F",
+              "target_type": "Property",
+              "target_id": "D31271EAFAB940228AE56820C72D0A0C",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:CBF00CA0CCE949498BF80C8380A407D8",
+              "target_type": "Property",
+              "target_id": "1B376B0C8F72447B84CC27B2BB70F33D",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:C93451097CED486B96141E8ABDF347ED",
+              "target_type": "Property",
+              "target_id": "A58201970D5843DABF63472AA2CE014C",
+              "file": "CommandBarButton.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:F9842DCAA6884E05B0CD53226A2AC438",
+              "target_type": "Property",
+              "target_id": "29E35196BD8443B2A8A588858A0D0C6F",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D7171C58F2454F5DBF4C88E1F9699DBD",
+              "target_type": "Property",
+              "target_id": "EBE5B2C7BD3B40DFA6D8C1E0BFF761B0",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:12976C73EF364D8998FCEA5BF347754E",
+              "target_type": "Property",
+              "target_id": "9B270CB1E8B74EDF9437EEA2677C01EA",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:CC2EF2E2AC094766A1E7F517BE0FD0B9",
+              "target_type": "Property",
+              "target_id": "A188B67A30324845A7C08D8D595FC7DF",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:7C61B2E8CE3B4C0F8CCDA8FCE87813DF",
+              "target_type": "Property",
+              "target_id": "FDF784F8C2D44408B308A612546DFCF8",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:4B8F5BF708A44891A408362D9D2A2E3A",
+              "target_type": "Property",
+              "target_id": "AEAAAD8878A9483495C4CFAA5944EC42",
+              "file": "CommandBarCheckbox.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:D9F5F4F3E16F45FAA7F1C9AAB5AC951F",
+              "target_type": "Property",
+              "target_id": "52FA80D0D9674E8487719A8C63BE85FD",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:3A4E737CBF704F45BD16A02E55D95B80",
+              "target_type": "Property",
+              "target_id": "AE1BC7FA90B44A9A9335975A291EE9C0",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:29E882828890479BA6827A6ACC15BBD7",
+              "target_type": "Property",
+              "target_id": "C69790E72CED4D31BA388EC8D1CE1426",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:FBF75E51C5734559AE5C5C47BBE2FFC5",
+              "target_type": "Property",
+              "target_id": "58113EEE0D8B439DB9819C080C57C312",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:B618AB93A3454AA4BA3C78DFBEC26859",
+              "target_type": "Property",
+              "target_id": "CEF78045D0D84976AECC0185882C49AE",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:EBD0094BE6DD4ABE8C1DFDF8A843940C",
+              "target_type": "Property",
+              "target_id": "E062412136624E94A55E7B001C2BBDC4",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:2D3AE6EB437540C99002057136055A91",
+              "target_type": "Property",
+              "target_id": "9F4427054F1B466CB64CE5B94972A01D",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:442503CE24564485B88F4DAD4AC795F2",
+              "target_type": "Property",
+              "target_id": "0BE6B173530642269CE2730B83CF9FC6",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            },
+            {
+              "source_item": "Field:27DBEF7EBFDB4384B0AAADB0A3F65763",
+              "target_type": "Property",
+              "target_id": "3E4AA7CE68754AF88DBF716DD1212986",
+              "file": "CommandBarDropDown.xml",
+              "status": "not_found_in_snapshot"
+            }
+          ],
+          "parse_errors": [],
+          "validation_status": "PASS_WITH_WARNINGS"
+        }
+      }
+    }
+  ]
+}

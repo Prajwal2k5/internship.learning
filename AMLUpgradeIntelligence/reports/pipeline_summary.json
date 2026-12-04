@@ -1,0 +1,101 @@
+{
+  "pipeline": "Enterprise AML Upgrade Intelligence",
+  "input_directory": "D:\\internship.learning\\AMLUpgradeIntelligence\\input_data",
+  "stages": {
+    "scan": {
+      "status": "completed",
+      "run_id": "842325b6-5b78-4f2a-bff7-f19d23cb8dde",
+      "customers": 2,
+      "xml_files": 30,
+      "invalid_xml_files": 0,
+      "report": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\input_manifest.json"
+    },
+    "file_comparison": {
+      "status": "completed",
+      "customers": 2,
+      "report": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\file_comparison_report.json"
+    },
+    "semantic_comparison": {
+      "status": "completed",
+      "total_identities": 113,
+      "compared_identities": 110,
+      "report": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\semantic_comparison_report.json"
+    },
+    "dependency_analysis": {
+      "status": "completed",
+      "customers": 2,
+      "report": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\dependency_impact_report.json"
+    },
+    "risk_assessment": {
+      "status": "completed",
+      "customers": 2,
+      "report": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\risk_assessment_report.json"
+    },
+    "validation": {
+      "status": "completed",
+      "failures": [
+        "Customer_1/StandardSource: FAIL",
+        "Customer_1/CustomerSource: FAIL",
+        "Customer_1/StandardTarget: FAIL"
+      ],
+      "warnings": [
+        "Customer_2/StandardSource: reference warnings require review",
+        "Customer_2/CustomerSource: reference warnings require review",
+        "Customer_2/StandardTarget: reference warnings require review"
+      ],
+      "report": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\validation_report.json"
+    },
+    "merge": {
+      "status": "completed",
+      "output_directory": "D:\\internship.learning\\AMLUpgradeIntelligence\\outputs\\merge_run",
+      "files_written": [
+        "conflicts.json",
+        "merge_result.json",
+        "merge_summary.json",
+        "merged_candidates.json",
+        "operation_journal.json",
+        "review_queue.json"
+      ],
+      "summary": {
+        "input_records": 113,
+        "generated_items": 110,
+        "review_items": 3,
+        "conflicts": 0,
+        "operations": 286
+      },
+      "review_items": 3,
+      "conflicts": 0,
+      "source_xml_modified": false,
+      "aml_xml_generated": false
+    },
+    "week2_reports": {
+      "status": "completed",
+      "identity_report": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\identity_resolution_report.json",
+      "rename_report": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\rename_move_candidates.json",
+      "change_report": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\week2_change_report.md",
+      "support_matrix": "D:\\internship.learning\\AMLUpgradeIntelligence\\reports\\AML_SUPPORT_MATRIX.md",
+      "identity_records": 370,
+      "duplicate_groups": 6
+    },
+    "customer_target_generation": {
+      "status": "GENERATED_NOT_APPROVED",
+      "output_dir": "D:\\internship.learning\\AMLUpgradeIntelligence\\outputs\\customer_target_pipeline",
+      "xml_files_generated": 10,
+      "xml_files_validated": 10,
+      "show_help_updates_applied": 34,
+      "show_help_updates_skipped": 20,
+      "permission_updates_applied": 1,
+      "review_queue_items": 3,
+      "source_xml_modified": false,
+      "deployment_ready": false
+    }
+  },
+  "warnings": [
+    "Customer_1/StandardSource: FAIL",
+    "Customer_1/CustomerSource: FAIL",
+    "Customer_1/StandardTarget: FAIL",
+    "Customer_2/StandardSource: reference warnings require review",
+    "Customer_2/CustomerSource: reference warnings require review",
+    "Customer_2/StandardTarget: reference warnings require review"
+  ]
+}

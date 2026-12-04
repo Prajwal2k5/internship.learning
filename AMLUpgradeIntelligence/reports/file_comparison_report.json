@@ -1,0 +1,197 @@
+{
+  "report_type": "AML file-level comparison",
+  "customers_processed": 2,
+  "customers": [
+    {
+      "customer_id": "Customer_1",
+      "comparisons": {
+        "customer_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "CustomerSource",
+          "total_files": 5,
+          "classification_summary": {
+            "unchanged": 5
+          },
+          "records": [
+            {
+              "file": "Action.xml",
+              "classification": "unchanged",
+              "source_sha256": "cba770885fac7870a87ffe17f910dd0376c74d97bbc3a7fa2fcdd7c449dc419d",
+              "target_sha256": "cba770885fac7870a87ffe17f910dd0376c74d97bbc3a7fa2fcdd7c449dc419d",
+              "details": null
+            },
+            {
+              "file": "Activity Template.xml",
+              "classification": "unchanged",
+              "source_sha256": "4c87729849bb801dcde81f5481926742aefc422c97b9c1ff7aba01e4152e3508",
+              "target_sha256": "4c87729849bb801dcde81f5481926742aefc422c97b9c1ff7aba01e4152e3508",
+              "details": null
+            },
+            {
+              "file": "Activity.xml",
+              "classification": "unchanged",
+              "source_sha256": "eec7ca7e70552ff00db5e0d8d6748eaa5d0e638dba507eb530a61672da47d8c4",
+              "target_sha256": "eec7ca7e70552ff00db5e0d8d6748eaa5d0e638dba507eb530a61672da47d8c4",
+              "details": null
+            },
+            {
+              "file": "Alias.xml",
+              "classification": "unchanged",
+              "source_sha256": "e2b37888857e27298ca77bf39df4016fb9ac851bcdf56612b3abc3c715b0aaca",
+              "target_sha256": "e2b37888857e27298ca77bf39df4016fb9ac851bcdf56612b3abc3c715b0aaca",
+              "details": null
+            },
+            {
+              "file": "Applied Updates.xml",
+              "classification": "unchanged",
+              "source_sha256": "e95918e72eb5a0313ec7a2094f6ccdc85d51b8c5e7a83a499147f749792bf1e9",
+              "target_sha256": "e95918e72eb5a0313ec7a2094f6ccdc85d51b8c5e7a83a499147f749792bf1e9",
+              "details": null
+            }
+          ]
+        },
+        "vendor_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "StandardTarget",
+          "total_files": 5,
+          "classification_summary": {
+            "semantic_modified": 5
+          },
+          "records": [
+            {
+              "file": "Action.xml",
+              "classification": "semantic_modified",
+              "source_sha256": "cba770885fac7870a87ffe17f910dd0376c74d97bbc3a7fa2fcdd7c449dc419d",
+              "target_sha256": "8dd14bd508d9758506e7ecec720629ff6c95dbecaad63b63d759074c89e5124c",
+              "details": "XML structure, attributes, or values changed."
+            },
+            {
+              "file": "Activity Template.xml",
+              "classification": "semantic_modified",
+              "source_sha256": "4c87729849bb801dcde81f5481926742aefc422c97b9c1ff7aba01e4152e3508",
+              "target_sha256": "a024a9d856cdc6c08e33956d4f821649676c229ed0042ae8402b31564cce6a7d",
+              "details": "XML structure, attributes, or values changed."
+            },
+            {
+              "file": "Activity.xml",
+              "classification": "semantic_modified",
+              "source_sha256": "eec7ca7e70552ff00db5e0d8d6748eaa5d0e638dba507eb530a61672da47d8c4",
+              "target_sha256": "b08cd1558d1c88654509935aa6b484c45b6eee1db3e62d71740ce984fbe4df9c",
+              "details": "XML structure, attributes, or values changed."
+            },
+            {
+              "file": "Alias.xml",
+              "classification": "semantic_modified",
+              "source_sha256": "e2b37888857e27298ca77bf39df4016fb9ac851bcdf56612b3abc3c715b0aaca",
+              "target_sha256": "061483ba5675f03c2076237fbe26436d2c76ecbbffefffa0f54e67ac6954cb69",
+              "details": "XML structure, attributes, or values changed."
+            },
+            {
+              "file": "Applied Updates.xml",
+              "classification": "semantic_modified",
+              "source_sha256": "e95918e72eb5a0313ec7a2094f6ccdc85d51b8c5e7a83a499147f749792bf1e9",
+              "target_sha256": "2c7de18246823fafe2be0a236f389da5acb32bea7fb0467f3d0dfe7f422f0017",
+              "details": "XML structure, attributes, or values changed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "customer_id": "Customer_2",
+      "comparisons": {
+        "customer_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "CustomerSource",
+          "total_files": 5,
+          "classification_summary": {
+            "unchanged": 5
+          },
+          "records": [
+            {
+              "file": "Command.xml",
+              "classification": "unchanged",
+              "source_sha256": "0535cfa15972f7f119e29a202166da9778754d01ce442d017eb1705be65c4f15",
+              "target_sha256": "0535cfa15972f7f119e29a202166da9778754d01ce442d017eb1705be65c4f15",
+              "details": null
+            },
+            {
+              "file": "CommandAlias.xml",
+              "classification": "unchanged",
+              "source_sha256": "8dbf4234f60dad9f35511dd2c03caafc7e21d7f9f86a85d4d87c2d990fa2a551",
+              "target_sha256": "8dbf4234f60dad9f35511dd2c03caafc7e21d7f9f86a85d4d87c2d990fa2a551",
+              "details": null
+            },
+            {
+              "file": "CommandBarButton.xml",
+              "classification": "unchanged",
+              "source_sha256": "78a87963ccb0d2c42bf6d08e5b7aa28a95dc5edfbfa843d13fca9ec868684f59",
+              "target_sha256": "78a87963ccb0d2c42bf6d08e5b7aa28a95dc5edfbfa843d13fca9ec868684f59",
+              "details": null
+            },
+            {
+              "file": "CommandBarCheckbox.xml",
+              "classification": "unchanged",
+              "source_sha256": "925706e69ecd0ad74973d31d3ed99f47088cbcdd05e0719648517742ff38dcf7",
+              "target_sha256": "925706e69ecd0ad74973d31d3ed99f47088cbcdd05e0719648517742ff38dcf7",
+              "details": null
+            },
+            {
+              "file": "CommandBarDropDown.xml",
+              "classification": "unchanged",
+              "source_sha256": "9794fa8f7f2a323882febb52f0f6f3bb8625c7701e3ae896f007b4a1f4daeebb",
+              "target_sha256": "9794fa8f7f2a323882febb52f0f6f3bb8625c7701e3ae896f007b4a1f4daeebb",
+              "details": null
+            }
+          ]
+        },
+        "vendor_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "StandardTarget",
+          "total_files": 5,
+          "classification_summary": {
+            "unchanged": 4,
+            "semantic_modified": 1
+          },
+          "records": [
+            {
+              "file": "Command.xml",
+              "classification": "unchanged",
+              "source_sha256": "0535cfa15972f7f119e29a202166da9778754d01ce442d017eb1705be65c4f15",
+              "target_sha256": "0535cfa15972f7f119e29a202166da9778754d01ce442d017eb1705be65c4f15",
+              "details": null
+            },
+            {
+              "file": "CommandAlias.xml",
+              "classification": "unchanged",
+              "source_sha256": "8dbf4234f60dad9f35511dd2c03caafc7e21d7f9f86a85d4d87c2d990fa2a551",
+              "target_sha256": "8dbf4234f60dad9f35511dd2c03caafc7e21d7f9f86a85d4d87c2d990fa2a551",
+              "details": null
+            },
+            {
+              "file": "CommandBarButton.xml",
+              "classification": "unchanged",
+              "source_sha256": "78a87963ccb0d2c42bf6d08e5b7aa28a95dc5edfbfa843d13fca9ec868684f59",
+              "target_sha256": "78a87963ccb0d2c42bf6d08e5b7aa28a95dc5edfbfa843d13fca9ec868684f59",
+              "details": null
+            },
+            {
+              "file": "CommandBarCheckbox.xml",
+              "classification": "unchanged",
+              "source_sha256": "925706e69ecd0ad74973d31d3ed99f47088cbcdd05e0719648517742ff38dcf7",
+              "target_sha256": "925706e69ecd0ad74973d31d3ed99f47088cbcdd05e0719648517742ff38dcf7",
+              "details": null
+            },
+            {
+              "file": "CommandBarDropDown.xml",
+              "classification": "semantic_modified",
+              "source_sha256": "9794fa8f7f2a323882febb52f0f6f3bb8625c7701e3ae896f007b4a1f4daeebb",
+              "target_sha256": "b0f2e9d27a53d5422d00fa4e306d1acddcaee9b7d5d047642e487adf5ffca8f2",
+              "details": "XML structure, attributes, or values changed."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

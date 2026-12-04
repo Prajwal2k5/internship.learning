@@ -1,0 +1,2608 @@
+{
+  "report_type": "AML Upgrade Impact Explanation",
+  "schema_version": 1,
+  "explanation_engine": "gemini",
+  "ai_generated": true,
+  "fallback_available": true,
+  "source_reports": {
+    "semantic": "semantic_comparison_report.json",
+    "dependency": "dependency_impact_report.json",
+    "risk": "risk_assessment_report.json",
+    "validation": "validation_report.json"
+  },
+  "customers_processed": 2,
+  "total_semantic_records": 113,
+  "customers": [
+    {
+      "customer_id": "Customer_1",
+      "semantic_classification_counts": {
+        "vendor_only_change": 64,
+        "unchanged": 7,
+        "ambiguous_repeated_identity": 2
+      },
+      "semantic_records": [
+        {
+          "identity_key": "Body:062E990DD0DA47CFABE44D6BF22E4C6E",
+          "item_type": "Body",
+          "item_id": "062E990DD0DA47CFABE44D6BF22E4C6E",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Field:20AFF81A9EFD47699513A16E01AD5A45.fields.show_help.value",
+            "relationships.Field:6B6519034C0D45FBB5289BCE7EFF28FE.fields.show_help.value",
+            "relationships.Field:94D53BF2E15649EEACC84DC8138333EE.fields.show_help.value",
+            "relationships.Field:F629C7FC1090498EB746F167C81D83FA.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record shows vendor-side changes within the Body item relationships involving show_help values. These modifications matter during the upgrade because they represent standard updates that need to be tracked against customer environments."
+        },
+        {
+          "identity_key": "Body:1009A17756664A11AD018887034FCC18",
+          "item_type": "Body",
+          "item_id": "1009A17756664A11AD018887034FCC18",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Field:9C482327A725444790141F048978CBA6.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates a vendor-side change to a specific relationship field show_help value. Tracking such vendor updates helps ensure proper alignment of form field configurations during the upgrade process."
+        },
+        {
+          "identity_key": "Body:70632DBE6B364B718467ADA4E3982589",
+          "item_type": "Body",
+          "item_id": "70632DBE6B364B718467ADA4E3982589",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Field:1AD4D508A93A40358BE2909C543D075D.fields.show_help.value",
+            "relationships.Field:21FE2D53595D4F3D85463C0A4AEDB2A4.fields.show_help.value",
+            "relationships.Field:47E92236DA564E399AAC8130EB475281.fields.show_help.value",
+            "relationships.Field:616FC41D036447FFAA9D974966E2BF96.fields.show_help.value",
+            "relationships.Field:6A58197246F1423989988B59BE43ADE9.fields.show_help.value",
+            "relationships.Field:74E2CD0AF9644C499B949CA2AD8C0A60.fields.show_help.value",
+            "relationships.Field:8CB699DE6DF94A3D826B47F9EF806634.fields.show_help.value",
+            "relationships.Field:DED355264A074CD088E92B35E14A026A.fields.show_help.value",
+            "relationships.Field:E5EF2E9B365F47328EB1DBAD072BD134.fields.show_help.value",
+            "relationships.Field:EFD702AAF18F4295B5987F28A88D1B62.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record contains multiple vendor-side modifications to field show_help properties within relationships. Such widespread updates are relevant during the upgrade to verify user interface consistency and help text behavior."
+        },
+        {
+          "identity_key": "Body:891F5E3310664AC28892F0BD392397BB",
+          "item_type": "Body",
+          "item_id": "891F5E3310664AC28892F0BD392397BB",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Field:0039191262C34D0C8FA0AED8F7E0B514.fields.show_help.value",
+            "relationships.Field:040A1D8A63974A44B95019426EC36B7F.fields.show_help.value",
+            "relationships.Field:14DA73C082574CFC905B10C409BAC930.fields.show_help.value",
+            "relationships.Field:1C4EA7E04EBC41F9B583DD94B96C1B28.fields.show_help.value",
+            "relationships.Field:1EED6EC5C74641C283574371D9189A76.fields.show_help.value",
+            "relationships.Field:420492B1B9344FF3A2799EFC9C41604C.fields.show_help.value",
+            "relationships.Field:53DCD72AEF1547CEABDCB1CD60C2DF93.fields.show_help.value",
+            "relationships.Field:573896D9C87B4A07B28A820330E9AEE7.fields.show_help.value",
+            "relationships.Field:5E2353EC1C9F469CB86181F9603D220E.fields.show_help.value",
+            "relationships.Field:7781C38F9EBA4AA18D5545FC14497B1B.fields.show_help.value",
+            "relationships.Field:7873854CC07B461BA2AC2B417761B883.fields.show_help.value",
+            "relationships.Field:7CFFBBB5D2124AD6AEB65B3139797D7C.fields.show_help.value",
+            "relationships.Field:963974DCCD264AE68F52F4B3D006B1FB.fields.show_help.value",
+            "relationships.Field:A54B351EFB0F4B79BC81C8BA5121160C.fields.show_help.value",
+            "relationships.Field:B93A4873D6674BDE9269E11FEAF5F90A.fields.show_help.value",
+            "relationships.Field:BCDB0AE980FC4E9B85D670D99B52C2D8.fields.show_help.value",
+            "relationships.Field:BD8E82B42C114E47A35360FF153B8B5E.fields.show_help.value",
+            "relationships.Field:DB64ABC203184F53B63B689C346D3F25.fields.show_help.value",
+            "relationships.Field:DC3CF6B901D14A3B859E23E830BB775B.fields.show_help.value",
+            "relationships.Field:FFF50371A4644ACD9AC23E8A4F0EE327.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record exhibits numerous vendor-side updates to relationship field show_help values. These changes are important to account for during the upgrade to maintain accurate metadata definitions and interface guidance."
+        },
+        {
+          "identity_key": "Body:DA7F2168AFC94DEAB335DBDF8DB7A684",
+          "item_type": "Body",
+          "item_id": "DA7F2168AFC94DEAB335DBDF8DB7A684",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Field:1C2AAA57BE0A4187B591FBC14AD92598.fields.show_help.value",
+            "relationships.Field:275B7E0BC78A4565925C7F31EF7E796D.fields.show_help.value",
+            "relationships.Field:3A2FDE8E4DDF4440AE1CE27A5E9D2491.fields.show_help.value",
+            "relationships.Field:3D644E2C5E004EBD8D9B776AEFF5CB6A.fields.show_help.value",
+            "relationships.Field:40ED4CA826AF40339732F40904F3F70D.fields.show_help.value",
+            "relationships.Field:40EF9A138A884C658FAC2F282409A4F3.fields.show_help.value",
+            "relationships.Field:569972F842334D06B638AF26C3DCCFBE.fields.show_help.value",
+            "relationships.Field:64640DB780C24F209CA14597EDD8416D.fields.show_help.value",
+            "relationships.Field:763D57581FEB4756AF6F0BA67B115C9C.fields.show_help.value",
+            "relationships.Field:775D125B913142DEA66E55F14927B4E5.fields.show_help.value",
+            "relationships.Field:789519942BAD44C2A1D3FA29B0EAE246.fields.show_help.value",
+            "relationships.Field:78E05361380D43C88E01E528D2D63250.fields.show_help.value",
+            "relationships.Field:78F33DB463214711A1F7D915A26BB867.fields.show_help.value",
+            "relationships.Field:9E1A21EC804C49C0AA3686EBB4E5CD11.fields.show_help.value",
+            "relationships.Field:B23CB753A58B4BAC8D17C180D0B16432.fields.show_help.value",
+            "relationships.Field:D04502E5AC4243C1AEFFEDB9E6B680ED.fields.show_help.value",
+            "relationships.Field:E6E0D58EC646486290D7392E7FA8F0C2.fields.show_help.value",
+            "relationships.Field:E722C242807749B2951C8FDEC6649E56.fields.show_help.value",
+            "relationships.Field:F438BF67BB9344A0900F6D8E482FEE12.fields.show_help.value",
+            "relationships.Field:F8CDDF47103248CA8600DBE038D4EF46.fields.show_help.value",
+            "relationships.Field:FBD83887918149DAA8B8D7C3CBD87F0E.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record displays several vendor-side alterations to show_help field values across various relationships. Observing these differences is crucial during the upgrade to reconcile vendor definitions with system expectations."
+        },
+        {
+          "identity_key": "Field Event:46B2BDB2644046928D339158DCA282B9",
+          "item_type": "Field Event",
+          "item_id": "46B2BDB2644046928D339158DCA282B9",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record shows no changes across standard and customer sources for the Field Event item. Because it is unchanged, it requires no special reconciliation during the upgrade process."
+        },
+        {
+          "identity_key": "Field Event:7329D5A9A67D48F59AE98A7C61EB5990",
+          "item_type": "Field Event",
+          "item_id": "7329D5A9A67D48F59AE98A7C61EB5990",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record reflects an unchanged Field Event item across all environments. The lack of modifications means it maintains its existing state without impacting upgrade steps."
+        },
+        {
+          "identity_key": "Field Event:7A5A005465DB46E7B4F205201CB2636E",
+          "item_type": "Field Event",
+          "item_id": "7A5A005465DB46E7B4F205201CB2636E",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record demonstrates an unchanged Field Event item with no customer or vendor modifications. This stability ensures that existing event triggers remain consistent through the upgrade."
+        },
+        {
+          "identity_key": "Field:0039191262C34D0C8FA0AED8F7E0B514",
+          "item_type": "Field",
+          "item_id": "0039191262C34D0C8FA0AED8F7E0B514",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates a vendor-side change to the show_help value of a specific Field item. Reviewing this change matters during the upgrade to ensure field-level documentation aligns with standard packages."
+        },
+        {
+          "identity_key": "Field:040A1D8A63974A44B95019426EC36B7F",
+          "item_type": "Field",
+          "item_id": "040A1D8A63974A44B95019426EC36B7F",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record shows a vendor-side update affecting a Field item's show_help property. Such updates are significant during the upgrade to preserve intended tooltip or help information on forms."
+        },
+        {
+          "identity_key": "Field:14DA73C082574CFC905B10C409BAC930",
+          "item_type": "Field",
+          "item_id": "14DA73C082574CFC905B10C409BAC930",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record exhibits a vendor-side modification within a Field item's show_help value. Understanding this difference helps maintain clarity regarding standard versus customized field definitions."
+        },
+        {
+          "identity_key": "Field:1AD4D508A93A40358BE2909C543D075D",
+          "item_type": "Field",
+          "item_id": "1AD4D508A93A40358BE2909C543D075D",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record highlights a vendor-side change applied to a Field item's show_help configuration. This is relevant during the upgrade to track modifications made to standard user interface elements."
+        },
+        {
+          "identity_key": "Field:1C2AAA57BE0A4187B591FBC14AD92598",
+          "item_type": "Field",
+          "item_id": "1C2AAA57BE0A4187B591FBC14AD92598",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record contains a vendor-side alteration to the show_help field attribute. Monitoring this change ensures accurate reflection of vendor-supplied improvements during the upgrade."
+        },
+        {
+          "identity_key": "Field:1C4EA7E04EBC41F9B583DD94B96C1B28",
+          "item_type": "Field",
+          "item_id": "1C4EA7E04EBC41F9B583DD94B96C1B28",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record presents a vendor-side change involving a Field item's show_help value. This matters during the upgrade to maintain synchronization between standard definitions and deployed components."
+        },
+        {
+          "identity_key": "Field:1EED6EC5C74641C283574371D9189A76",
+          "item_type": "Field",
+          "item_id": "1EED6EC5C74641C283574371D9189A76",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record shows a vendor-side update to a Field item's show_help property. Recognizing this difference helps evaluate how standard form elements evolve throughout the upgrade lifecycle."
+        },
+        {
+          "identity_key": "Field:20AFF81A9EFD47699513A16E01AD5A45",
+          "item_type": "Field",
+          "item_id": "20AFF81A9EFD47699513A16E01AD5A45",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates a vendor-side modification to the show_help value of a Field item. Such changes are important during the upgrade to verify that field metadata matches expected standard values."
+        },
+        {
+          "identity_key": "Field:21FE2D53595D4F3D85463C0A4AEDB2A4",
+          "item_type": "Field",
+          "item_id": "21FE2D53595D4F3D85463C0A4AEDB2A4",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record exhibits a vendor-side change within a specific Field item's show_help configuration. This distinction is necessary during the upgrade to correctly manage standard schema updates."
+        },
+        {
+          "identity_key": "Field:275B7E0BC78A4565925C7F31EF7E796D",
+          "item_type": "Field",
+          "item_id": "275B7E0BC78A4565925C7F31EF7E796D",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record reflects a vendor-side update affecting a Field item's show_help property. Tracking this modification is vital during the upgrade for proper component version comparison."
+        },
+        {
+          "identity_key": "Field:3A2FDE8E4DDF4440AE1CE27A5E9D2491",
+          "item_type": "Field",
+          "item_id": "3A2FDE8E4DDF4440AE1CE27A5E9D2491",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record displays a vendor-side alteration to a Field item's show_help value. This matters during the upgrade to ensure that standard form customizations and help texts are accurately aligned."
+        },
+        {
+          "identity_key": "Field:3D644E2C5E004EBD8D9B776AEFF5CB6A",
+          "item_type": "Field",
+          "item_id": "3D644E2C5E004EBD8D9B776AEFF5CB6A",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record contains a vendor-side change in a Field item's show_help configuration. Reviewing this item is important during the upgrade to account for standard updates in form layouts."
+        },
+        {
+          "identity_key": "Field:40ED4CA826AF40339732F40904F3F70D",
+          "item_type": "Field",
+          "item_id": "40ED4CA826AF40339732F40904F3F70D",
+          "classification": "ambiguous_repeated_identity",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'ambiguous_repeated_identity'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 2,
+            "customer_source": 2,
+            "standard_target": 2
+          },
+          "ai_explanation": "This record features an ambiguous repeated identity classification with multiple occurrences present in all environments. Because the available information shows conflicting structure paths or repetitions, further review is needed to understand how this impacts the upgrade."
+        },
+        {
+          "identity_key": "Field:40EF9A138A884C658FAC2F282409A4F3",
+          "item_type": "Field",
+          "item_id": "40EF9A138A884C658FAC2F282409A4F3",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:420492B1B9344FF3A2799EFC9C41604C",
+          "item_type": "Field",
+          "item_id": "420492B1B9344FF3A2799EFC9C41604C",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:47E92236DA564E399AAC8130EB475281",
+          "item_type": "Field",
+          "item_id": "47E92236DA564E399AAC8130EB475281",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:53DCD72AEF1547CEABDCB1CD60C2DF93",
+          "item_type": "Field",
+          "item_id": "53DCD72AEF1547CEABDCB1CD60C2DF93",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:569972F842334D06B638AF26C3DCCFBE",
+          "item_type": "Field",
+          "item_id": "569972F842334D06B638AF26C3DCCFBE",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:573896D9C87B4A07B28A820330E9AEE7",
+          "item_type": "Field",
+          "item_id": "573896D9C87B4A07B28A820330E9AEE7",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:5E2353EC1C9F469CB86181F9603D220E",
+          "item_type": "Field",
+          "item_id": "5E2353EC1C9F469CB86181F9603D220E",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:616FC41D036447FFAA9D974966E2BF96",
+          "item_type": "Field",
+          "item_id": "616FC41D036447FFAA9D974966E2BF96",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:64640DB780C24F209CA14597EDD8416D",
+          "item_type": "Field",
+          "item_id": "64640DB780C24F209CA14597EDD8416D",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:6A58197246F1423989988B59BE43ADE9",
+          "item_type": "Field",
+          "item_id": "6A58197246F1423989988B59BE43ADE9",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:6B6519034C0D45FBB5289BCE7EFF28FE",
+          "item_type": "Field",
+          "item_id": "6B6519034C0D45FBB5289BCE7EFF28FE",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:74E2CD0AF9644C499B949CA2AD8C0A60",
+          "item_type": "Field",
+          "item_id": "74E2CD0AF9644C499B949CA2AD8C0A60",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:763D57581FEB4756AF6F0BA67B115C9C",
+          "item_type": "Field",
+          "item_id": "763D57581FEB4756AF6F0BA67B115C9C",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:775D125B913142DEA66E55F14927B4E5",
+          "item_type": "Field",
+          "item_id": "775D125B913142DEA66E55F14927B4E5",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:7781C38F9EBA4AA18D5545FC14497B1B",
+          "item_type": "Field",
+          "item_id": "7781C38F9EBA4AA18D5545FC14497B1B",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:7873854CC07B461BA2AC2B417761B883",
+          "item_type": "Field",
+          "item_id": "7873854CC07B461BA2AC2B417761B883",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:789519942BAD44C2A1D3FA29B0EAE246",
+          "item_type": "Field",
+          "item_id": "789519942BAD44C2A1D3FA29B0EAE246",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:78E05361380D43C88E01E528D2D63250",
+          "item_type": "Field",
+          "item_id": "78E05361380D43C88E01E528D2D63250",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:78F33DB463214711A1F7D915A26BB867",
+          "item_type": "Field",
+          "item_id": "78F33DB463214711A1F7D915A26BB867",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value property. This vendor modification may matter during the upgrade as it updates standard component behaviors that need to be accounted for in the target environment."
+        },
+        {
+          "identity_key": "Field:7CFFBBB5D2124AD6AEB65B3139797D7C",
+          "item_type": "Field",
+          "item_id": "7CFFBBB5D2124AD6AEB65B3139797D7C",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:8CB699DE6DF94A3D826B47F9EF806634",
+          "item_type": "Field",
+          "item_id": "8CB699DE6DF94A3D826B47F9EF806634",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:94D53BF2E15649EEACC84DC8138333EE",
+          "item_type": "Field",
+          "item_id": "94D53BF2E15649EEACC84DC8138333EE",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:963974DCCD264AE68F52F4B3D006B1FB",
+          "item_type": "Field",
+          "item_id": "963974DCCD264AE68F52F4B3D006B1FB",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:9C482327A725444790141F048978CBA6",
+          "item_type": "Field",
+          "item_id": "9C482327A725444790141F048978CBA6",
+          "classification": "ambiguous_repeated_identity",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'ambiguous_repeated_identity'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 2,
+            "customer_source": 2,
+            "standard_target": 2
+          },
+          "ai_explanation": "This record represents an ambiguous_repeated_identity classification where further review is needed due to repeated identities across sources. This observed difference may matter during the upgrade because structural ambiguities require careful analysis to determine identity mapping."
+        },
+        {
+          "identity_key": "Field:9E1A21EC804C49C0AA3686EBB4E5CD11",
+          "item_type": "Field",
+          "item_id": "9E1A21EC804C49C0AA3686EBB4E5CD11",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:A54B351EFB0F4B79BC81C8BA5121160C",
+          "item_type": "Field",
+          "item_id": "A54B351EFB0F4B79BC81C8BA5121160C",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:B23CB753A58B4BAC8D17C180D0B16432",
+          "item_type": "Field",
+          "item_id": "B23CB753A58B4BAC8D17C180D0B16432",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:B93A4873D6674BDE9269E11FEAF5F90A",
+          "item_type": "Field",
+          "item_id": "B93A4873D6674BDE9269E11FEAF5F90A",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:BCDB0AE980FC4E9B85D670D99B52C2D8",
+          "item_type": "Field",
+          "item_id": "BCDB0AE980FC4E9B85D670D99B52C2D8",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:BD8E82B42C114E47A35360FF153B8B5E",
+          "item_type": "Field",
+          "item_id": "BD8E82B42C114E47A35360FF153B8B5E",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:D04502E5AC4243C1AEFFEDB9E6B680ED",
+          "item_type": "Field",
+          "item_id": "D04502E5AC4243C1AEFFEDB9E6B680ED",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:DB64ABC203184F53B63B689C346D3F25",
+          "item_type": "Field",
+          "item_id": "DB64ABC203184F53B63B689C346D3F25",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:DC3CF6B901D14A3B859E23E830BB775B",
+          "item_type": "Field",
+          "item_id": "DC3CF6B901D14A3B859E23E830BB775B",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:DED355264A074CD088E92B35E14A026A",
+          "item_type": "Field",
+          "item_id": "DED355264A074CD088E92B35E14A026A",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:E5EF2E9B365F47328EB1DBAD072BD134",
+          "item_type": "Field",
+          "item_id": "E5EF2E9B365F47328EB1DBAD072BD134",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:E6E0D58EC646486290D7392E7FA8F0C2",
+          "item_type": "Field",
+          "item_id": "E6E0D58EC646486290D7392E7FA8F0C2",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:E722C242807749B2951C8FDEC6649E56",
+          "item_type": "Field",
+          "item_id": "E722C242807749B2951C8FDEC6649E56",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:EFD702AAF18F4295B5987F28A88D1B62",
+          "item_type": "Field",
+          "item_id": "EFD702AAF18F4295B5987F28A88D1B62",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:F438BF67BB9344A0900F6D8E482FEE12",
+          "item_type": "Field",
+          "item_id": "F438BF67BB9344A0900F6D8E482FEE12",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record represents a vendor-side change involving the fields.show_help.value field. This observed difference may matter during the upgrade because it reflects modifications made by the vendor to standard component properties that need to be tracked and reconciled."
+        },
+        {
+          "identity_key": "Field:F629C7FC1090498EB746F167C81D83FA",
+          "item_type": "Field",
+          "item_id": "F629C7FC1090498EB746F167C81D83FA",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates a vendor-side change involving the fields.show_help.value property. This difference may matter during the upgrade because it reflects vendor updates to standard configurations that require review."
+        },
+        {
+          "identity_key": "Field:F8CDDF47103248CA8600DBE038D4EF46",
+          "item_type": "Field",
+          "item_id": "F8CDDF47103248CA8600DBE038D4EF46",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates a vendor-side change involving the fields.show_help.value property. This difference may matter during the upgrade because it reflects vendor updates to standard configurations that require review."
+        },
+        {
+          "identity_key": "Field:FBD83887918149DAA8B8D7C3CBD87F0E",
+          "item_type": "Field",
+          "item_id": "FBD83887918149DAA8B8D7C3CBD87F0E",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates a vendor-side change involving the fields.show_help.value property. This difference may matter during the upgrade because it reflects vendor updates to standard configurations that require review."
+        },
+        {
+          "identity_key": "Field:FFF50371A4644ACD9AC23E8A4F0EE327",
+          "item_type": "Field",
+          "item_id": "FFF50371A4644ACD9AC23E8A4F0EE327",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates a vendor-side change involving the fields.show_help.value property. This difference may matter during the upgrade because it reflects vendor updates to standard configurations that require review."
+        },
+        {
+          "identity_key": "Form Event:97A8AAFE61E34EEE951C6A723ABF37E4",
+          "item_type": "Form Event",
+          "item_id": "97A8AAFE61E34EEE951C6A723ABF37E4",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates that no changes occurred in this item. Further review is needed to verify whether any implicit dependencies might be affected during the upgrade process."
+        },
+        {
+          "identity_key": "Form Event:D53F403E0F04464D8A4EA866A85046F1",
+          "item_type": "Form Event",
+          "item_id": "D53F403E0F04464D8A4EA866A85046F1",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates that no changes occurred in this item. Further review is needed to verify whether any implicit dependencies might be affected during the upgrade process."
+        },
+        {
+          "identity_key": "Form Event:F4B660A620DC4DB9AD16CF6647C33285",
+          "item_type": "Form Event",
+          "item_id": "F4B660A620DC4DB9AD16CF6647C33285",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates that no changes occurred in this item. Further review is needed to verify whether any implicit dependencies might be affected during the upgrade process."
+        },
+        {
+          "identity_key": "Form Event:F8DB9701EAE440EBA33DD0E4C710D877",
+          "item_type": "Form Event",
+          "item_id": "F8DB9701EAE440EBA33DD0E4C710D877",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates that no changes occurred in this item. Further review is needed to verify whether any implicit dependencies might be affected during the upgrade process."
+        },
+        {
+          "identity_key": "Form:0F5007E134334E8AAB917254CBC5E8FE",
+          "item_type": "Form",
+          "item_id": "0F5007E134334E8AAB917254CBC5E8FE",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "fields.permission_id.attributes.keyed_name",
+            "fields.permission_id.reference.attributes.keyed_name",
+            "fields.permission_id.reference.keyed_name",
+            "fields.permission_id.reference.target_id",
+            "fields.permission_id.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:1AD4D508A93A40358BE2909C543D075D.fields.show_help.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:21FE2D53595D4F3D85463C0A4AEDB2A4.fields.show_help.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:47E92236DA564E399AAC8130EB475281.fields.show_help.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:616FC41D036447FFAA9D974966E2BF96.fields.show_help.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:6A58197246F1423989988B59BE43ADE9.fields.show_help.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:74E2CD0AF9644C499B949CA2AD8C0A60.fields.show_help.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:8CB699DE6DF94A3D826B47F9EF806634.fields.show_help.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:DED355264A074CD088E92B35E14A026A.fields.show_help.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:E5EF2E9B365F47328EB1DBAD072BD134.fields.show_help.value",
+            "relationships.Body:70632DBE6B364B718467ADA4E3982589.relationships.Field:EFD702AAF18F4295B5987F28A88D1B62.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates vendor-side changes to form properties and relationship field help values. This difference may matter during the upgrade because form definitions and layout components are updated by the vendor."
+        },
+        {
+          "identity_key": "Form:521836EAE1B84957BAD81A323011C298",
+          "item_type": "Form",
+          "item_id": "521836EAE1B84957BAD81A323011C298",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Body:1009A17756664A11AD018887034FCC18.relationships.Field:9C482327A725444790141F048978CBA6.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates a vendor-side change to a specific relationship field help value within a form. This difference may matter during the upgrade because standard form definitions are modified."
+        },
+        {
+          "identity_key": "Form:65EDA149DBD24D718C01B82645877983",
+          "item_type": "Form",
+          "item_id": "65EDA149DBD24D718C01B82645877983",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Body:062E990DD0DA47CFABE44D6BF22E4C6E.relationships.Field:20AFF81A9EFD47699513A16E01AD5A45.fields.show_help.value",
+            "relationships.Body:062E990DD0DA47CFABE44D6BF22E4C6E.relationships.Field:6B6519034C0D45FBB5289BCE7EFF28FE.fields.show_help.value",
+            "relationships.Body:062E990DD0DA47CFABE44D6BF22E4C6E.relationships.Field:94D53BF2E15649EEACC84DC8138333EE.fields.show_help.value",
+            "relationships.Body:062E990DD0DA47CFABE44D6BF22E4C6E.relationships.Field:F629C7FC1090498EB746F167C81D83FA.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates vendor-side changes across multiple relationship fields within a form definition. This difference may matter during the upgrade due to modifications in standard user interface components."
+        },
+        {
+          "identity_key": "Form:EDD911F8D8154C02BF522B2A3B1C9C91",
+          "item_type": "Form",
+          "item_id": "EDD911F8D8154C02BF522B2A3B1C9C91",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:0039191262C34D0C8FA0AED8F7E0B514.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:040A1D8A63974A44B95019426EC36B7F.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:14DA73C082574CFC905B10C409BAC930.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:1C4EA7E04EBC41F9B583DD94B96C1B28.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:1EED6EC5C74641C283574371D9189A76.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:420492B1B9344FF3A2799EFC9C41604C.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:53DCD72AEF1547CEABDCB1CD60C2DF93.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:573896D9C87B4A07B28A820330E9AEE7.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:5E2353EC1C9F469CB86181F9603D220E.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:7781C38F9EBA4AA18D5545FC14497B1B.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:7873854CC07B461BA2AC2B417761B883.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:7CFFBBB5D2124AD6AEB65B3139797D7C.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:963974DCCD264AE68F52F4B3D006B1FB.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:A54B351EFB0F4B79BC81C8BA5121160C.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:B93A4873D6674BDE9269E11FEAF5F90A.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:BCDB0AE980FC4E9B85D670D99B52C2D8.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:BD8E82B42C114E47A35360FF153B8B5E.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:DB64ABC203184F53B63B689C346D3F25.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:DC3CF6B901D14A3B859E23E830BB775B.fields.show_help.value",
+            "relationships.Body:891F5E3310664AC28892F0BD392397BB.relationships.Field:FFF50371A4644ACD9AC23E8A4F0EE327.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates multiple vendor-side modifications to field help values within form relationships. This difference may matter during the upgrade because standard form structures have been altered by the vendor."
+        },
+        {
+          "identity_key": "Form:F288A3345225407EACBC936191097BCD",
+          "item_type": "Form",
+          "item_id": "F288A3345225407EACBC936191097BCD",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:1C2AAA57BE0A4187B591FBC14AD92598.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:275B7E0BC78A4565925C7F31EF7E796D.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:3A2FDE8E4DDF4440AE1CE27A5E9D2491.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:3D644E2C5E004EBD8D9B776AEFF5CB6A.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:40ED4CA826AF40339732F40904F3F70D.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:40EF9A138A884C658FAC2F282409A4F3.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:569972F842334D06B638AF26C3DCCFBE.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:64640DB780C24F209CA14597EDD8416D.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:763D57581FEB4756AF6F0BA67B115C9C.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:775D125B913142DEA66E55F14927B4E5.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:789519942BAD44C2A1D3FA29B0EAE246.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:78E05361380D43C88E01E528D2D63250.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:78F33DB463214711A1F7D915A26BB867.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:9E1A21EC804C49C0AA3686EBB4E5CD11.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:B23CB753A58B4BAC8D17C180D0B16432.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:D04502E5AC4243C1AEFFEDB9E6B680ED.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:E6E0D58EC646486290D7392E7FA8F0C2.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:E722C242807749B2951C8FDEC6649E56.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:F438BF67BB9344A0900F6D8E482FEE12.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:F8CDDF47103248CA8600DBE038D4EF46.fields.show_help.value",
+            "relationships.Body:DA7F2168AFC94DEAB335DBDF8DB7A684.relationships.Field:FBD83887918149DAA8B8D7C3CBD87F0E.fields.show_help.value"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates extensive vendor-side changes to field help properties within form body relationships. This difference may matter during the upgrade because standard interface layouts are updated."
+        }
+      ],
+      "comparisons": {
+        "customer_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "CustomerSource",
+          "risk_score": 8,
+          "risk_level": "Medium",
+          "risk_explanation": "Risk is Medium with a score of 8. Change-related score: 8; dependency impact score: 0; parse-error penalty: 0. Detected changes: 0 deleted, 0 modified, 0 added and 2 ambiguous. There are 324 unresolved-reference warnings. These are warnings, not automatically confirmed broken dependencies.",
+          "change_counts": {
+            "deleted": 0,
+            "modified": 0,
+            "added": 0,
+            "ambiguous": 2
+          },
+          "score_breakdown": {
+            "change_score": 8,
+            "impact_score": 0,
+            "parse_error_penalty": 0
+          },
+          "changed_items": [],
+          "impacted_items": [],
+          "total_impacted_items": 0,
+          "unresolved_reference_warnings": 324,
+          "parse_errors": 0,
+          "recommendations": [
+            "Resolve ambiguous identities before approving the upgrade.",
+            "Investigate unresolved references; some may be external system references.",
+            "Resolve duplicate identities in StandardSource.",
+            "Resolve duplicate identities in CustomerSource.",
+            "Resolve duplicate identities in StandardTarget."
+          ]
+        },
+        "vendor_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "StandardTarget",
+          "risk_score": 209,
+          "risk_level": "Critical",
+          "risk_explanation": "Risk is Critical with a score of 209. Change-related score: 200; dependency impact score: 9; parse-error penalty: 0. Detected changes: 0 deleted, 64 modified, 0 added and 2 ambiguous. 9 dependent items were identified for review. There are 324 unresolved-reference warnings. These are warnings, not automatically confirmed broken dependencies.",
+          "change_counts": {
+            "deleted": 0,
+            "modified": 64,
+            "added": 0,
+            "ambiguous": 2
+          },
+          "score_breakdown": {
+            "change_score": 200,
+            "impact_score": 9,
+            "parse_error_penalty": 0
+          },
+          "changed_items": [
+            "Body:062E990DD0DA47CFABE44D6BF22E4C6E",
+            "Body:1009A17756664A11AD018887034FCC18",
+            "Body:70632DBE6B364B718467ADA4E3982589",
+            "Body:891F5E3310664AC28892F0BD392397BB",
+            "Body:DA7F2168AFC94DEAB335DBDF8DB7A684",
+            "Field:0039191262C34D0C8FA0AED8F7E0B514",
+            "Field:040A1D8A63974A44B95019426EC36B7F",
+            "Field:14DA73C082574CFC905B10C409BAC930",
+            "Field:1AD4D508A93A40358BE2909C543D075D",
+            "Field:1C2AAA57BE0A4187B591FBC14AD92598",
+            "Field:1C4EA7E04EBC41F9B583DD94B96C1B28",
+            "Field:1EED6EC5C74641C283574371D9189A76",
+            "Field:20AFF81A9EFD47699513A16E01AD5A45",
+            "Field:21FE2D53595D4F3D85463C0A4AEDB2A4",
+            "Field:275B7E0BC78A4565925C7F31EF7E796D",
+            "Field:3A2FDE8E4DDF4440AE1CE27A5E9D2491",
+            "Field:3D644E2C5E004EBD8D9B776AEFF5CB6A",
+            "Field:40EF9A138A884C658FAC2F282409A4F3",
+            "Field:420492B1B9344FF3A2799EFC9C41604C",
+            "Field:47E92236DA564E399AAC8130EB475281",
+            "Field:53DCD72AEF1547CEABDCB1CD60C2DF93",
+            "Field:569972F842334D06B638AF26C3DCCFBE",
+            "Field:573896D9C87B4A07B28A820330E9AEE7",
+            "Field:5E2353EC1C9F469CB86181F9603D220E",
+            "Field:616FC41D036447FFAA9D974966E2BF96",
+            "Field:64640DB780C24F209CA14597EDD8416D",
+            "Field:6A58197246F1423989988B59BE43ADE9",
+            "Field:6B6519034C0D45FBB5289BCE7EFF28FE",
+            "Field:74E2CD0AF9644C499B949CA2AD8C0A60",
+            "Field:763D57581FEB4756AF6F0BA67B115C9C",
+            "Field:775D125B913142DEA66E55F14927B4E5",
+            "Field:7781C38F9EBA4AA18D5545FC14497B1B",
+            "Field:7873854CC07B461BA2AC2B417761B883",
+            "Field:789519942BAD44C2A1D3FA29B0EAE246",
+            "Field:78E05361380D43C88E01E528D2D63250",
+            "Field:78F33DB463214711A1F7D915A26BB867",
+            "Field:7CFFBBB5D2124AD6AEB65B3139797D7C",
+            "Field:8CB699DE6DF94A3D826B47F9EF806634",
+            "Field:94D53BF2E15649EEACC84DC8138333EE",
+            "Field:963974DCCD264AE68F52F4B3D006B1FB",
+            "Field:9E1A21EC804C49C0AA3686EBB4E5CD11",
+            "Field:A54B351EFB0F4B79BC81C8BA5121160C",
+            "Field:B23CB753A58B4BAC8D17C180D0B16432",
+            "Field:B93A4873D6674BDE9269E11FEAF5F90A",
+            "Field:BCDB0AE980FC4E9B85D670D99B52C2D8",
+            "Field:BD8E82B42C114E47A35360FF153B8B5E",
+            "Field:D04502E5AC4243C1AEFFEDB9E6B680ED",
+            "Field:DB64ABC203184F53B63B689C346D3F25",
+            "Field:DC3CF6B901D14A3B859E23E830BB775B",
+            "Field:DED355264A074CD088E92B35E14A026A",
+            "Field:E5EF2E9B365F47328EB1DBAD072BD134",
+            "Field:E6E0D58EC646486290D7392E7FA8F0C2",
+            "Field:E722C242807749B2951C8FDEC6649E56",
+            "Field:EFD702AAF18F4295B5987F28A88D1B62",
+            "Field:F438BF67BB9344A0900F6D8E482FEE12",
+            "Field:F629C7FC1090498EB746F167C81D83FA",
+            "Field:F8CDDF47103248CA8600DBE038D4EF46",
+            "Field:FBD83887918149DAA8B8D7C3CBD87F0E",
+            "Field:FFF50371A4644ACD9AC23E8A4F0EE327",
+            "Form:0F5007E134334E8AAB917254CBC5E8FE",
+            "Form:521836EAE1B84957BAD81A323011C298",
+            "Form:65EDA149DBD24D718C01B82645877983",
+            "Form:EDD911F8D8154C02BF522B2A3B1C9C91",
+            "Form:F288A3345225407EACBC936191097BCD"
+          ],
+          "impacted_items": [
+            "Field Event:46B2BDB2644046928D339158DCA282B9",
+            "Field Event:7329D5A9A67D48F59AE98A7C61EB5990",
+            "Field Event:7A5A005465DB46E7B4F205201CB2636E",
+            "Field:40ED4CA826AF40339732F40904F3F70D",
+            "Field:9C482327A725444790141F048978CBA6",
+            "Form Event:97A8AAFE61E34EEE951C6A723ABF37E4",
+            "Form Event:D53F403E0F04464D8A4EA866A85046F1",
+            "Form Event:F4B660A620DC4DB9AD16CF6647C33285",
+            "Form Event:F8DB9701EAE440EBA33DD0E4C710D877"
+          ],
+          "total_impacted_items": 9,
+          "unresolved_reference_warnings": 324,
+          "parse_errors": 0,
+          "recommendations": [
+            "Review modified AML items and validate their changed properties.",
+            "Resolve ambiguous identities before approving the upgrade.",
+            "Review impacted dependent items and perform regression testing.",
+            "Investigate unresolved references; some may be external system references.",
+            "Resolve duplicate identities in StandardSource.",
+            "Resolve duplicate identities in CustomerSource.",
+            "Resolve duplicate identities in StandardTarget."
+          ]
+        }
+      },
+      "validation": {
+        "StandardSource": {
+          "validation_status": "FAIL",
+          "duplicate_identity_count": 2,
+          "duplicate_identities": [
+            {
+              "identity": "Field:40ED4CA826AF40339732F40904F3F70D",
+              "occurrences": 2
+            },
+            {
+              "identity": "Field:9C482327A725444790141F048978CBA6",
+              "occurrences": 2
+            }
+          ],
+          "missing_identity_count": 0,
+          "missing_identity_records": [],
+          "unresolved_reference_warning_count": 54,
+          "explanation": "Validation status: FAIL. 2 duplicate identity groups were found. Resolve these before relying on automatic identity matching. 54 unresolved-reference warnings require investigation. They are not necessarily broken references."
+        },
+        "CustomerSource": {
+          "validation_status": "FAIL",
+          "duplicate_identity_count": 2,
+          "duplicate_identities": [
+            {
+              "identity": "Field:40ED4CA826AF40339732F40904F3F70D",
+              "occurrences": 2
+            },
+            {
+              "identity": "Field:9C482327A725444790141F048978CBA6",
+              "occurrences": 2
+            }
+          ],
+          "missing_identity_count": 0,
+          "missing_identity_records": [],
+          "unresolved_reference_warning_count": 54,
+          "explanation": "Validation status: FAIL. 2 duplicate identity groups were found. Resolve these before relying on automatic identity matching. 54 unresolved-reference warnings require investigation. They are not necessarily broken references."
+        },
+        "StandardTarget": {
+          "validation_status": "FAIL",
+          "duplicate_identity_count": 2,
+          "duplicate_identities": [
+            {
+              "identity": "Field:40ED4CA826AF40339732F40904F3F70D",
+              "occurrences": 2
+            },
+            {
+              "identity": "Field:9C482327A725444790141F048978CBA6",
+              "occurrences": 2
+            }
+          ],
+          "missing_identity_count": 0,
+          "missing_identity_records": [],
+          "unresolved_reference_warning_count": 54,
+          "explanation": "Validation status: FAIL. 2 duplicate identity groups were found. Resolve these before relying on automatic identity matching. 54 unresolved-reference warnings require investigation. They are not necessarily broken references."
+        }
+      }
+    },
+    {
+      "customer_id": "Customer_2",
+      "semantic_classification_counts": {
+        "unchanged": 37,
+        "vendor_only_change": 2,
+        "vendor_only_addition": 1
+      },
+      "semantic_records": [
+        {
+          "identity_key": "Body:39C9F0644BAB47BFBD2836F2E12176DA",
+          "item_type": "Body",
+          "item_id": "39C9F0644BAB47BFBD2836F2E12176DA",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Body:577D52387D2C44B183562EE7D15A5CEE",
+          "item_type": "Body",
+          "item_id": "577D52387D2C44B183562EE7D15A5CEE",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Field:29E882828890479BA6827A6ACC15BBD7"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record shows a vendor-side change involving a relationship field update. It matters during the upgrade because standard vendor modifications must be evaluated for compatibility with customer environments."
+        },
+        {
+          "identity_key": "Body:8AB299B6591643A4ACB65E90B3F96B1F",
+          "item_type": "Body",
+          "item_id": "8AB299B6591643A4ACB65E90B3F96B1F",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Body:A4222A08762D4524A612CF8ADFA2820B",
+          "item_type": "Body",
+          "item_id": "A4222A08762D4524A612CF8ADFA2820B",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Body:AE15EA36A89A49C6863F14F3FCE99A07",
+          "item_type": "Body",
+          "item_id": "AE15EA36A89A49C6863F14F3FCE99A07",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:037855259A7B4A468599F956C60E2F6D",
+          "item_type": "Field",
+          "item_id": "037855259A7B4A468599F956C60E2F6D",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:0AA8D0F7AE574ED7803F83778F4EF553",
+          "item_type": "Field",
+          "item_id": "0AA8D0F7AE574ED7803F83778F4EF553",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:0BD3C3DFB6CA4BE5A6C1F8CCDF9AB32C",
+          "item_type": "Field",
+          "item_id": "0BD3C3DFB6CA4BE5A6C1F8CCDF9AB32C",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:0CB56D0A752A40B88236CA783AE4A2C5",
+          "item_type": "Field",
+          "item_id": "0CB56D0A752A40B88236CA783AE4A2C5",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:12976C73EF364D8998FCEA5BF347754E",
+          "item_type": "Field",
+          "item_id": "12976C73EF364D8998FCEA5BF347754E",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:27DBEF7EBFDB4384B0AAADB0A3F65763",
+          "item_type": "Field",
+          "item_id": "27DBEF7EBFDB4384B0AAADB0A3F65763",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:29E882828890479BA6827A6ACC15BBD7",
+          "item_type": "Field",
+          "item_id": "29E882828890479BA6827A6ACC15BBD7",
+          "classification": "vendor_only_addition",
+          "presence_classification": "standard_target_only_addition",
+          "explanation": "The item was classified as 'vendor_only_addition'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 0,
+            "customer_source": 0,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record indicates a vendor-side addition present only in the standard target. It matters during the upgrade because new vendor additions will be introduced to the target environment."
+        },
+        {
+          "identity_key": "Field:2D3AE6EB437540C99002057136055A91",
+          "item_type": "Field",
+          "item_id": "2D3AE6EB437540C99002057136055A91",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:3A4E737CBF704F45BD16A02E55D95B80",
+          "item_type": "Field",
+          "item_id": "3A4E737CBF704F45BD16A02E55D95B80",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:422EE2E24A964D54BECA2D0A7E58F82E",
+          "item_type": "Field",
+          "item_id": "422EE2E24A964D54BECA2D0A7E58F82E",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:442503CE24564485B88F4DAD4AC795F2",
+          "item_type": "Field",
+          "item_id": "442503CE24564485B88F4DAD4AC795F2",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:4B8F5BF708A44891A408362D9D2A2E3A",
+          "item_type": "Field",
+          "item_id": "4B8F5BF708A44891A408362D9D2A2E3A",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:6F4A5C8AACEA4C47990B251E33679F9F",
+          "item_type": "Field",
+          "item_id": "6F4A5C8AACEA4C47990B251E33679F9F",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:7C61B2E8CE3B4C0F8CCDA8FCE87813DF",
+          "item_type": "Field",
+          "item_id": "7C61B2E8CE3B4C0F8CCDA8FCE87813DF",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:85DA266834204AA086EBCB85EE0BAF4C",
+          "item_type": "Field",
+          "item_id": "85DA266834204AA086EBCB85EE0BAF4C",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "This record is unchanged across all sources with no modified fields, representing a standard baseline component that requires no special attention during the upgrade."
+        },
+        {
+          "identity_key": "Field:AD446E5E457745D4B1475048D18CDE7A",
+          "item_type": "Field",
+          "item_id": "AD446E5E457745D4B1475048D18CDE7A",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:B618AB93A3454AA4BA3C78DFBEC26859",
+          "item_type": "Field",
+          "item_id": "B618AB93A3454AA4BA3C78DFBEC26859",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:C054402B42E040D4997B8E6EC3379F4F",
+          "item_type": "Field",
+          "item_id": "C054402B42E040D4997B8E6EC3379F4F",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:C93451097CED486B96141E8ABDF347ED",
+          "item_type": "Field",
+          "item_id": "C93451097CED486B96141E8ABDF347ED",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:CBF00CA0CCE949498BF80C8380A407D8",
+          "item_type": "Field",
+          "item_id": "CBF00CA0CCE949498BF80C8380A407D8",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:CC2EF2E2AC094766A1E7F517BE0FD0B9",
+          "item_type": "Field",
+          "item_id": "CC2EF2E2AC094766A1E7F517BE0FD0B9",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:D22A820A5E6E45DAAD8E831BA52B2DAE",
+          "item_type": "Field",
+          "item_id": "D22A820A5E6E45DAAD8E831BA52B2DAE",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:D7171C58F2454F5DBF4C88E1F9699DBD",
+          "item_type": "Field",
+          "item_id": "D7171C58F2454F5DBF4C88E1F9699DBD",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:D7E12DA6918E4850896B27F5063547A4",
+          "item_type": "Field",
+          "item_id": "D7E12DA6918E4850896B27F5063547A4",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:D9F5F4F3E16F45FAA7F1C9AAB5AC951F",
+          "item_type": "Field",
+          "item_id": "D9F5F4F3E16F45FAA7F1C9AAB5AC951F",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:EBD0094BE6DD4ABE8C1DFDF8A843940C",
+          "item_type": "Field",
+          "item_id": "EBD0094BE6DD4ABE8C1DFDF8A843940C",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:EE6AFA9E91DC4C9CB8351BBE5443291B",
+          "item_type": "Field",
+          "item_id": "EE6AFA9E91DC4C9CB8351BBE5443291B",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:F314BEC783B54D2C8709E48C5F92795C",
+          "item_type": "Field",
+          "item_id": "F314BEC783B54D2C8709E48C5F92795C",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:F9842DCAA6884E05B0CD53226A2AC438",
+          "item_type": "Field",
+          "item_id": "F9842DCAA6884E05B0CD53226A2AC438",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Field:FBF75E51C5734559AE5C5C47BBE2FFC5",
+          "item_type": "Field",
+          "item_id": "FBF75E51C5734559AE5C5C47BBE2FFC5",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Field item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Form:2CACB66C846D4A3ABB71361DB1C7D2AB",
+          "item_type": "Form",
+          "item_id": "2CACB66C846D4A3ABB71361DB1C7D2AB",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Form item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Form:411FD9A5C7BD41A6BCA748EF1981B070",
+          "item_type": "Form",
+          "item_id": "411FD9A5C7BD41A6BCA748EF1981B070",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Form item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Form:48EC930DBFC34BB697CC62794914C22C",
+          "item_type": "Form",
+          "item_id": "48EC930DBFC34BB697CC62794914C22C",
+          "classification": "vendor_only_change",
+          "presence_classification": "present_in_all",
+          "explanation": "Vendor-side changes were detected. Review the changed properties and their effect on customer configurations.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [
+            "relationships.Body:577D52387D2C44B183562EE7D15A5CEE.relationships.Field:29E882828890479BA6827A6ACC15BBD7"
+          ],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Form item exhibits a vendor-side change within a specific relationship path. Vendor-changed fields are present, while customer-changed fields are empty. This vendor-side modification may matter during the upgrade because it alters standard form definitions, requiring further review of relationships."
+        },
+        {
+          "identity_key": "Form:79DC195D44054FDC9E6A75A65EC13E72",
+          "item_type": "Form",
+          "item_id": "79DC195D44054FDC9E6A75A65EC13E72",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Form item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        },
+        {
+          "identity_key": "Form:AE8B06BBBDFF4DEB8436FB78C84E976F",
+          "item_type": "Form",
+          "item_id": "AE8B06BBBDFF4DEB8436FB78C84E976F",
+          "classification": "unchanged",
+          "presence_classification": "present_in_all",
+          "explanation": "The item was classified as 'unchanged'. Review the classification and associated comparison data.",
+          "customer_changed_fields": [],
+          "vendor_changed_fields": [],
+          "conflicting_fields": [],
+          "ambiguous_structure_paths": [],
+          "occurrences": {
+            "standard_source": 1,
+            "customer_source": 1,
+            "standard_target": 1
+          },
+          "ai_explanation": "The Form item shows no changes across standard source, customer source, and standard target environments. There are no customer-changed fields, vendor-changed fields, or conflicting fields. This item remains unchanged during the upgrade process, requiring further review to ensure expected system alignment."
+        }
+      ],
+      "comparisons": {
+        "customer_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "CustomerSource",
+          "risk_score": 0,
+          "risk_level": "Low",
+          "risk_explanation": "Risk is Low with a score of 0. Change-related score: 0; dependency impact score: 0; parse-error penalty: 0. Detected changes: 0 deleted, 0 modified, 0 added and 0 ambiguous. There are 174 unresolved-reference warnings. These are warnings, not automatically confirmed broken dependencies.",
+          "change_counts": {
+            "deleted": 0,
+            "modified": 0,
+            "added": 0,
+            "ambiguous": 0
+          },
+          "score_breakdown": {
+            "change_score": 0,
+            "impact_score": 0,
+            "parse_error_penalty": 0
+          },
+          "changed_items": [],
+          "impacted_items": [],
+          "total_impacted_items": 0,
+          "unresolved_reference_warnings": 174,
+          "parse_errors": 0,
+          "recommendations": [
+            "Investigate unresolved references; some may be external system references."
+          ]
+        },
+        "vendor_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "StandardTarget",
+          "risk_score": 16,
+          "risk_level": "High",
+          "risk_explanation": "Risk is High with a score of 16. Change-related score: 8; dependency impact score: 8; parse-error penalty: 0. Detected changes: 0 deleted, 2 modified, 1 added and 0 ambiguous. 8 dependent items were identified for review. There are 177 unresolved-reference warnings. These are warnings, not automatically confirmed broken dependencies.",
+          "change_counts": {
+            "deleted": 0,
+            "modified": 2,
+            "added": 1,
+            "ambiguous": 0
+          },
+          "score_breakdown": {
+            "change_score": 8,
+            "impact_score": 8,
+            "parse_error_penalty": 0
+          },
+          "changed_items": [
+            "Field:29E882828890479BA6827A6ACC15BBD7",
+            "Body:577D52387D2C44B183562EE7D15A5CEE",
+            "Form:48EC930DBFC34BB697CC62794914C22C"
+          ],
+          "impacted_items": [
+            "Field:27DBEF7EBFDB4384B0AAADB0A3F65763",
+            "Field:2D3AE6EB437540C99002057136055A91",
+            "Field:3A4E737CBF704F45BD16A02E55D95B80",
+            "Field:442503CE24564485B88F4DAD4AC795F2",
+            "Field:B618AB93A3454AA4BA3C78DFBEC26859",
+            "Field:D9F5F4F3E16F45FAA7F1C9AAB5AC951F",
+            "Field:EBD0094BE6DD4ABE8C1DFDF8A843940C",
+            "Field:FBF75E51C5734559AE5C5C47BBE2FFC5"
+          ],
+          "total_impacted_items": 8,
+          "unresolved_reference_warnings": 177,
+          "parse_errors": 0,
+          "recommendations": [
+            "Review modified AML items and validate their changed properties.",
+            "Validate newly added AML items and their references.",
+            "Review impacted dependent items and perform regression testing.",
+            "Investigate unresolved references; some may be external system references."
+          ]
+        }
+      },
+      "validation": {
+        "StandardSource": {
+          "validation_status": "PASS_WITH_WARNINGS",
+          "duplicate_identity_count": 0,
+          "duplicate_identities": [],
+          "missing_identity_count": 0,
+          "missing_identity_records": [],
+          "unresolved_reference_warning_count": 29,
+          "explanation": "Validation status: PASS_WITH_WARNINGS. 29 unresolved-reference warnings require investigation. They are not necessarily broken references."
+        },
+        "CustomerSource": {
+          "validation_status": "PASS_WITH_WARNINGS",
+          "duplicate_identity_count": 0,
+          "duplicate_identities": [],
+          "missing_identity_count": 0,
+          "missing_identity_records": [],
+          "unresolved_reference_warning_count": 29,
+          "explanation": "Validation status: PASS_WITH_WARNINGS. 29 unresolved-reference warnings require investigation. They are not necessarily broken references."
+        },
+        "StandardTarget": {
+          "validation_status": "PASS_WITH_WARNINGS",
+          "duplicate_identity_count": 0,
+          "duplicate_identities": [],
+          "missing_identity_count": 0,
+          "missing_identity_records": [],
+          "unresolved_reference_warning_count": 30,
+          "explanation": "Validation status: PASS_WITH_WARNINGS. 30 unresolved-reference warnings require investigation. They are not necessarily broken references."
+        }
+      }
+    }
+  ],
+  "deployment_ready": false,
+  "note": "Explanations are generated from existing analysis reports. Risk scores are not recalculated. Unresolved references are warnings and are not automatically treated as broken.",
+  "gemini_batches_succeeded": 6,
+  "gemini_batches_failed": 0
+}

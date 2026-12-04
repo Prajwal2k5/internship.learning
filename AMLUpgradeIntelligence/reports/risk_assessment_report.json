@@ -1,0 +1,131 @@
+{
+  "report_type": "AML Upgrade Risk Assessment",
+  "method": {
+    "deleted_item_weight": 5,
+    "modified_item_weight": 3,
+    "added_item_weight": 2,
+    "ambiguous_identity_weight": 4,
+    "impacted_dependency_weight": 1,
+    "maximum_impact_score": 10,
+    "parse_error_penalty": 50,
+    "risk_thresholds": {
+      "Low": "0",
+      "Medium": "1-9",
+      "High": "10-49",
+      "Critical": "50 or more"
+    },
+    "note": "Unresolved references are reported as warnings and are not automatically treated as broken dependencies."
+  },
+  "customers_processed": 2,
+  "customers": [
+    {
+      "customer_id": "Customer_1",
+      "comparisons": {
+        "customer_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "CustomerSource",
+          "risk_score": 8,
+          "risk_level": "Medium",
+          "score_breakdown": {
+            "change_score": 8,
+            "impact_score": 0,
+            "parse_error_penalty": 0
+          },
+          "change_counts": {
+            "deleted": 0,
+            "modified": 0,
+            "added": 0,
+            "ambiguous": 2
+          },
+          "impacted_items": 0,
+          "unresolved_reference_warnings": 324,
+          "parse_errors": 0,
+          "recommendations": [
+            "Resolve ambiguous identities before approving the upgrade.",
+            "Investigate unresolved references; some may be external system references."
+          ]
+        },
+        "vendor_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "StandardTarget",
+          "risk_score": 209,
+          "risk_level": "Critical",
+          "score_breakdown": {
+            "change_score": 200,
+            "impact_score": 9,
+            "parse_error_penalty": 0
+          },
+          "change_counts": {
+            "deleted": 0,
+            "modified": 64,
+            "added": 0,
+            "ambiguous": 2
+          },
+          "impacted_items": 9,
+          "unresolved_reference_warnings": 324,
+          "parse_errors": 0,
+          "recommendations": [
+            "Review modified AML items and validate their changed properties.",
+            "Resolve ambiguous identities before approving the upgrade.",
+            "Review impacted dependent items and perform regression testing.",
+            "Investigate unresolved references; some may be external system references."
+          ]
+        }
+      }
+    },
+    {
+      "customer_id": "Customer_2",
+      "comparisons": {
+        "customer_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "CustomerSource",
+          "risk_score": 0,
+          "risk_level": "Low",
+          "score_breakdown": {
+            "change_score": 0,
+            "impact_score": 0,
+            "parse_error_penalty": 0
+          },
+          "change_counts": {
+            "deleted": 0,
+            "modified": 0,
+            "added": 0,
+            "ambiguous": 0
+          },
+          "impacted_items": 0,
+          "unresolved_reference_warnings": 174,
+          "parse_errors": 0,
+          "recommendations": [
+            "Investigate unresolved references; some may be external system references."
+          ]
+        },
+        "vendor_changes": {
+          "source_snapshot": "StandardSource",
+          "target_snapshot": "StandardTarget",
+          "risk_score": 16,
+          "risk_level": "High",
+          "score_breakdown": {
+            "change_score": 8,
+            "impact_score": 8,
+            "parse_error_penalty": 0
+          },
+          "change_counts": {
+            "deleted": 0,
+            "modified": 2,
+            "added": 1,
+            "ambiguous": 0
+          },
+          "impacted_items": 8,
+          "unresolved_reference_warnings": 177,
+          "parse_errors": 0,
+          "recommendations": [
+            "Review modified AML items and validate their changed properties.",
+            "Validate newly added AML items and their references.",
+            "Review impacted dependent items and perform regression testing.",
+            "Investigate unresolved references; some may be external system references."
+          ]
+        }
+      }
+    }
+  ]
+}

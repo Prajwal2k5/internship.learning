@@ -1,0 +1,19 @@
+{
+  "source_snapshot": "StandardSource",
+  "target_snapshot": "StandardTarget",
+  "rename_candidates": [],
+  "ambiguous_candidates": [],
+  "possible_location_changes": [],
+  "summary": {
+    "rename_candidates": 0,
+    "ambiguous_candidates": 0,
+    "possible_location_changes": 0,
+    "repeated_identities_skipped": 2
+  },
+  "safety": {
+    "source_xml_modified": false,
+    "automatic_renames_applied": false,
+    "automatic_moves_applied": false,
+    "manual_review_required": true
+  }
+}
